@@ -17,7 +17,7 @@
     <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css?v=portrait-backing">
+    <link rel="stylesheet" href="style.css?v=adjacent-image-preview">
     <link rel="stylesheet" href="floorplan.css?v=research-focus">
     <link rel="stylesheet" href="architectural-background.css?v=softer-plan">
     <script type="application/ld+json">
@@ -38,7 +38,7 @@
     }
     </script>
     <script src="publications.js" defer></script>
-    <script src="image-preview.js" defer></script>
+    <script src="site-interactions.js?v=adjacent-image-preview" defer></script>
     <script src="research-focus.js" defer></script>
     <script src="architectural-background.js?v=softer-plan" defer></script>
     <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
@@ -151,9 +151,38 @@
             <a class="wordmark" href="#" aria-current="page">Peijie Ma</a>
             <nav aria-label="Primary">
                 <a href="#education-title">Education</a>
-                <a href="#focus-title">Research</a>
-                <a href="#publications-title">Publications</a>
-                <a href="#teaching-title">Experience</a>
+                <details class="nav-dropdown" name="primary-navigation">
+                    <summary>Research</summary>
+                    <ul class="nav-panel">
+                        <li><a href="#focus-title">Research Focus</a></li>
+                        <li>
+                            <a href="#projects-title">Featured Projects</a>
+                            <ul class="nav-panel-sublist">
+                                <li><a href="#floorplan-project">Floorplan to 3D</a></li>
+                                <li><a href="#horama-nyuray">HoRAMA</a></li>
+                                <li><a href="#nyuray">NYURay</a></li>
+                                <li><a href="#channel-measurements">Channel Measurements</a></li>
+                                <li><a href="#digital-twin-city">Digital Twin City</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </details>
+                <details class="nav-dropdown" name="primary-navigation">
+                    <summary>Publications</summary>
+                    <ul class="nav-panel">
+                        <li><a href="#publications-title">Selected Publications</a></li>
+                        <li><a href="#journal-articles">Journal Articles</a></li>
+                        <li><a href="#conference-papers">Conference Papers</a></li>
+                    </ul>
+                </details>
+                <details class="nav-dropdown" name="primary-navigation">
+                    <summary>Experience</summary>
+                    <ul class="nav-panel">
+                        <li><a href="#teaching-title">Teaching Experience</a></li>
+                        <li><a href="#tutoring-materials-title">Math Tutoring Materials</a></li>
+                        <li><a href="#industry-title">Industry Experience</a></li>
+                    </ul>
+                </details>
                 <a href="assets/cv.pdf?v=20261123">CV</a>
             </nav>
         </div>
@@ -338,17 +367,17 @@
                         <p class="demo-description">Explore a furnished reconstruction of the residential floorplan. The showcase combines reconstructed walls and openings with furniture placed at detected locations or added by hand from the drawing.</p>
                         <div class="demo-grid">
                             <figure class="demo-input">
-                                <a href="assets/floorplan-input.webp" data-image-preview>
-                                    <img loading="lazy" src="assets/floorplan-input.webp" alt="Source residential floorplan with furniture and room annotations" width="784" height="530">
-                                </a>
-                                <figcaption>Input floorplan</figcaption>
+                                <span class="figure-zoom" tabindex="0" data-preview-caption="Input floorplan">
+                                    <img loading="lazy" decoding="async" src="assets/floorplan-input-1191.png" alt="Source residential floorplan with furniture and room annotations" width="2319" height="1555">
+                                </span>
+                                <figcaption>Input floorplan · <a href="https://zenodo.org/records/2613548">CubiCasa5K sample 1191</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption>
                             </figure>
                             <div class="demo-output">
                                 <figure>
                                     <div class="viewer-frame" id="viewer-frame">
-                                        <a id="viewer-fallback" href="assets/floorplan-reconstruction.webp?v=furnished" data-image-preview="Blender reconstruction">
+                                        <span id="viewer-fallback" class="figure-zoom" tabindex="0">
                                             <img loading="lazy" src="assets/floorplan-reconstruction.webp?v=furnished" alt="Furnished Blender reconstruction showing the rooms, doors, windows, and stairwell in the source floorplan" width="1500" height="1080">
-                                        </a>
+                                        </span>
                                         <div id="three-viewer" class="three-viewer" aria-label="Interactive 3D floorplan reference scene" hidden></div>
                                     </div>
                                     <figcaption>3D reconstruction</figcaption>
@@ -424,9 +453,9 @@
                                 <figcaption>HoRAMA wireless digital twin demonstration · <a href="https://yingmingjun.github.io/video/HoRAMA_1080p.mp4">Watch original</a> · <a href="https://yingmingjun.github.io/#research">NYU WIRELESS research media via Mingjun Ying</a></figcaption>
                             </figure>
                             <figure class="horama-pipeline">
-                                <a href="https://yingmingjun.github.io/fig/web/horama_pipeline.jpg" data-image-preview>
+                                <span class="figure-zoom" tabindex="0">
                                     <img src="https://yingmingjun.github.io/fig/web/horama_pipeline.jpg" width="1600" height="970" alt="HoRAMA stages from camera input to material assignment and ray tracing" loading="lazy" decoding="async">
-                                </a>
+                                </span>
                                 <figcaption>Pipeline overview</figcaption>
                             </figure>
                         </div>
@@ -451,27 +480,27 @@
                     </div>
                     <div class="research-figures horama-figures">
                         <figure>
-                            <a href="https://yingmingjun.github.io/fig/web/horama_a_raw.jpg" data-image-preview>
+                            <span class="figure-zoom" tabindex="0">
                                 <img src="https://yingmingjun.github.io/fig/web/horama_a_raw.jpg" width="1600" height="1144" alt="Initial RGB-video point cloud of the factory with outliers" loading="lazy" decoding="async">
-                            </a>
+                            </span>
                             <figcaption>Raw point cloud</figcaption>
                         </figure>
                         <figure>
-                            <a href="https://yingmingjun.github.io/fig/web/horama_b_clean.jpg" data-image-preview>
+                            <span class="figure-zoom" tabindex="0">
                                 <img src="https://yingmingjun.github.io/fig/web/horama_b_clean.jpg" width="1600" height="1144" alt="Factory point cloud after geometric outlier filtering" loading="lazy" decoding="async">
-                            </a>
+                            </span>
                             <figcaption>Filtered point cloud</figcaption>
                         </figure>
                         <figure>
-                            <a href="https://yingmingjun.github.io/fig/web/horama_c_seg.jpg" data-image-preview>
+                            <span class="figure-zoom" tabindex="0">
                                 <img src="https://yingmingjun.github.io/fig/web/horama_c_seg.jpg" width="1074" height="768" alt="Factory scene colored by Point Transformer V3 semantic classes" loading="lazy" decoding="async">
-                            </a>
+                            </span>
                             <figcaption>Semantic segmentation</figcaption>
                         </figure>
                         <figure>
-                            <a href="https://yingmingjun.github.io/fig/web/horama_d_model.jpg" data-image-preview>
+                            <span class="figure-zoom" tabindex="0">
                                 <img src="https://yingmingjun.github.io/fig/web/horama_d_model.jpg" width="1600" height="1138" alt="Material-labeled factory model prepared for wireless ray tracing" loading="lazy" decoding="async">
-                            </a>
+                            </span>
                             <figcaption>Reconstruction for ray tracing</figcaption>
                         </figure>
                     </div>
@@ -501,21 +530,21 @@
                         <div class="project-evidence">
                             <div class="research-figures nyuray-figures">
                                                     <figure>
-                                                        <a href="https://yingmingjun.github.io/fig/web/nyuray_rt.jpg" data-image-preview>
+                                                        <span class="figure-zoom" tabindex="0">
                                                             <img src="https://yingmingjun.github.io/fig/web/nyuray_rt.jpg" width="1600" height="862" alt="NYURay propagation paths traced through a site model" loading="lazy" decoding="async">
-                                                        </a>
+                                                        </span>
                                                         <figcaption>Simulated propagation paths</figcaption>
                                                     </figure>
                                                     <figure>
-                                                        <a href="https://yingmingjun.github.io/fig/web/sparc_pdp.jpg" data-image-preview>
+                                                        <span class="figure-zoom" tabindex="0">
                                                             <img src="https://yingmingjun.github.io/fig/web/sparc_pdp.jpg" width="385" height="286" alt="SPARC comparison of predicted and measured power delay profiles" loading="lazy" decoding="async">
-                                                        </a>
+                                                        </span>
                                                         <figcaption>Calibrated power delay profile</figcaption>
                                                     </figure>
                                                     <figure>
-                                                        <a href="assets/sparc-rmse.png" data-image-preview>
+                                                        <span class="figure-zoom" tabindex="0">
                                                             <img src="assets/sparc-rmse.png" width="1652" height="1188" alt="SPARC and four baselines compared by aggregate power RMSE and cumulative distribution of per-pair RMSE" loading="lazy" decoding="async">
-                                                        </a>
+                                                        </span>
                                                         <figcaption>Error across baselines · <a href="https://arxiv.org/html/2609.06077v1#S5.F2">Ying et al., SPARC Fig. 2</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
                                                     </figure>
                                                 </div>
@@ -599,27 +628,27 @@
                     </div>
                     <div class="research-figures">
                                             <figure>
-                                                <a href="https://yingmingjun.github.io/fig/web/fr1_f12.jpg" data-image-preview>
+                                                <span class="figure-zoom" tabindex="0">
                                                     <img src="https://yingmingjun.github.io/fig/web/fr1_f12.jpg" width="1280" height="720" alt="Sliding-correlator channel sounder used by the lab for the 3.7 GHz campaign" loading="lazy" decoding="async">
-                                                </a>
+                                                </span>
                                                 <figcaption>3.7 GHz channel sounder</figcaption>
                                             </figure>
                                             <figure>
-                                                <a href="https://yingmingjun.github.io/fig/web/fr1_f17.jpg" data-image-preview>
+                                                <span class="figure-zoom" tabindex="0">
                                                     <img src="https://yingmingjun.github.io/fig/web/fr1_f17.jpg" width="1280" height="720" alt="Wireless measurement setup in an urban environment" loading="lazy" decoding="async">
-                                                </a>
+                                                </span>
                                                 <figcaption>Urban field measurements</figcaption>
                                             </figure>
                                             <figure>
-                                                <a href="https://yingmingjun.github.io/fig/web/fr1_f32.jpg" data-image-preview>
+                                                <span class="figure-zoom" tabindex="0">
                                                     <img src="https://yingmingjun.github.io/fig/web/fr1_f32.jpg" width="1280" height="720" alt="Channel measurement equipment in the factory" loading="lazy" decoding="async">
-                                                </a>
+                                                </span>
                                                 <figcaption>Indoor factory campaign</figcaption>
                                             </figure>
                                             <figure>
-                                                <a href="https://yingmingjun.github.io/fig/web/fr1_f37.jpg" data-image-preview>
+                                                <span class="figure-zoom" tabindex="0">
                                                     <img src="https://yingmingjun.github.io/fig/web/fr1_f37.jpg" width="1280" height="720" alt="Map of long-range measurement routes" loading="lazy" decoding="async">
-                                                </a>
+                                                </span>
                                                 <figcaption>Long-range urban routes</figcaption>
                                             </figure>
                                         </div>
@@ -654,9 +683,9 @@
                     <div class="city-scales">
                         <div>
                             <figure class="city-card">
-                                <a href="assets/digital-twin-city/metrotech-site.webp" data-image-preview>
+                                <span class="figure-zoom" tabindex="0">
                                     <img src="assets/digital-twin-city/metrotech-site.webp" loading="lazy" decoding="async" width="1520" height="960" alt="Overview of the MetroTech district model with campus buildings highlighted">
-                                </a>
+                                </span>
                                 <figcaption>
                                     <span class="city-scale-label">District</span>
                                     <strong>MetroTech, Brooklyn</strong>
@@ -664,16 +693,17 @@
                                 </figcaption>
                             </figure>
                             <figure class="city-detail-link">
-                                <a href="assets/digital-twin-city/metrotech-plan.webp" data-image-preview="MetroTech campus plan">
-                                    <img src="assets/digital-twin-city/metrotech-plan.webp" loading="lazy" decoding="async" width="900" height="660" alt=""><span>View campus plan</span>
-                                </a>
+                                <span class="figure-zoom" tabindex="0" data-preview-caption="MetroTech campus plan">
+                                    <img src="assets/digital-twin-city/metrotech-plan.webp" loading="lazy" decoding="async" width="900" height="660" alt="MetroTech campus plan">
+                                </span>
+                                <a href="assets/digital-twin-city/metrotech-plan.webp" target="_blank" rel="noopener">View campus plan</a>
                             </figure>
                         </div>
                         <div>
                             <figure class="city-card">
-                                <a href="assets/digital-twin-city/jay-building.webp" data-image-preview>
+                                <span class="figure-zoom" tabindex="0">
                                     <img src="assets/digital-twin-city/jay-building.webp" loading="lazy" decoding="async" width="1400" height="880" alt="Axonometric render of the 13-level 370 Jay Street building model">
-                                </a>
+                                </span>
                                 <figcaption>
                                     <span class="city-scale-label">Building</span>
                                     <strong>370 Jay Street</strong>
@@ -681,9 +711,10 @@
                                 </figcaption>
                             </figure>
                             <figure class="city-detail-link">
-                                <a href="assets/digital-twin-city/jay-lower-floors.webp" data-image-preview="370 Jay Street · Lower-floor reconstruction">
-                                    <img src="assets/digital-twin-city/jay-lower-floors.webp" loading="lazy" decoding="async" width="1400" height="880" alt=""><span>View floors 1–2 and part of floor 3</span>
-                                </a>
+                                <span class="figure-zoom" tabindex="0" data-preview-caption="370 Jay Street · Lower-floor reconstruction">
+                                    <img src="assets/digital-twin-city/jay-lower-floors.webp" loading="lazy" decoding="async" width="1400" height="880" alt="370 Jay Street · Lower-floor reconstruction">
+                                </span>
+                                <a href="assets/digital-twin-city/jay-lower-floors.webp" target="_blank" rel="noopener">View floors 1–2 and part of floor 3</a>
                             </figure>
                         </div>
                     </div>
@@ -693,27 +724,27 @@
                         <p>Overhead cutaways expose the geometry within each floor.</p>
                         <div class="city-floor-gallery">
                             <figure class="city-card">
-                                <a href="assets/digital-twin-city/metrotech8.webp" data-image-preview>
+                                <span class="figure-zoom" tabindex="0">
                                     <img src="assets/digital-twin-city/metrotech8.webp" loading="lazy" decoding="async" width="1400" height="880" alt="Cutaway of the eighth floor of 2 MetroTech showing partitions and furniture">
-                                </a>
+                                </span>
                                 <figcaption>
                                     <strong>2 MetroTech · 8th floor</strong>
                                     <span>Interior walls, glass partitions, and furniture.</span>
                                 </figcaption>
                             </figure>
                             <figure class="city-card">
-                                <a href="assets/digital-twin-city/metrotech9.webp" data-image-preview>
+                                <span class="figure-zoom" tabindex="0">
                                     <img src="assets/digital-twin-city/metrotech9.webp" loading="lazy" decoding="async" width="1400" height="880" alt="Cutaway of the ninth-floor reconstruction at 2 MetroTech">
-                                </a>
+                                </span>
                                 <figcaption>
                                     <strong>2 MetroTech · 9th floor</strong>
                                     <span>Interior partitions, furnishings, and TX/RX placements.</span>
                                 </figcaption>
                             </figure>
                             <figure class="city-card">
-                                <a href="assets/digital-twin-city/jay9.webp" data-image-preview>
+                                <span class="figure-zoom" tabindex="0">
                                     <img src="assets/digital-twin-city/jay9.webp" loading="lazy" decoding="async" width="1400" height="880" alt="Cutaway of the ninth floor of 370 Jay Street with doors and workstations">
-                                </a>
+                                </span>
                                 <figcaption>
                                     <strong>370 Jay Street · 9th floor</strong>
                                     <span>Interior partitions, doors, glazing, and workstations.</span>
@@ -888,9 +919,9 @@
                     <h3 id="tutoring-materials-title">Selected Math Tutoring Materials</h3>
                     <div class="teaching-materials-grid">
                         <figure class="teaching-sample">
-                            <a href="assets/teaching/sequences.webp" data-image-preview="Sequences and Series · Page 2">
+                            <span class="figure-zoom" tabindex="0">
                                 <img src="assets/teaching/sequences.webp" width="866" height="1120" loading="lazy" decoding="async" alt="Preview of Sequences and Series, page 2">
-                            </a>
+                            </span>
                             <figcaption>
                                 <strong>Sequences and Series</strong>
                                 <span>Sequence formulas, derivations, and practice problems.</span>
@@ -898,9 +929,9 @@
                             </figcaption>
                         </figure>
                         <figure class="teaching-sample">
-                            <a href="assets/teaching/coordinate-geometry-and-conics.webp" data-image-preview="Distance, Midpoint, and Conic Sections · Page 2">
+                            <span class="figure-zoom" tabindex="0">
                                 <img src="assets/teaching/coordinate-geometry-and-conics.webp" width="866" height="1120" loading="lazy" decoding="async" alt="Preview of Distance, Midpoint, and Conic Sections, page 2">
-                            </a>
+                            </span>
                             <figcaption>
                                 <strong>Distance, Midpoint, and Conic Sections</strong>
                                 <span>Coordinate formulas and an introduction to four types of conics.</span>
@@ -908,9 +939,9 @@
                             </figcaption>
                         </figure>
                         <figure class="teaching-sample">
-                            <a href="assets/teaching/properties-and-tests-for-squares.webp" data-image-preview="Properties and Tests for Squares · Page 1">
+                            <span class="figure-zoom" tabindex="0">
                                 <img src="assets/teaching/properties-and-tests-for-squares.webp" width="866" height="1120" loading="lazy" decoding="async" alt="Preview of Properties and Tests for Squares, page 1">
-                            </a>
+                            </span>
                             <figcaption>
                                 <strong>Properties and Tests for Squares</strong>
                                 <span>A quadrilateral comparison table and illustrated geometry exercises.</span>
@@ -918,9 +949,9 @@
                             </figcaption>
                         </figure>
                         <figure class="teaching-sample">
-                            <a href="assets/teaching/inverse-proportional-functions.webp" data-image-preview="Inverse Proportional Functions · Page 5">
+                            <span class="figure-zoom" tabindex="0">
                                 <img src="assets/teaching/inverse-proportional-functions.webp" width="792" height="1120" loading="lazy" decoding="async" alt="Preview of Inverse Proportional Functions, page 5">
-                            </a>
+                            </span>
                             <figcaption>
                                 <strong>Inverse Proportional Functions</strong>
                                 <span>A visual comparison of the graphs for positive and negative constants.</span>

@@ -544,10 +544,11 @@ figcaption { margin-top: .35rem; color: var(--muted); font-size: .86rem; }
         grid-auto-columns: min(62vw, 13rem);
         overflow-x: auto;
         scroll-snap-type: x proximity;
-        padding: .35rem .4rem .65rem;
-        margin-inline: -.4rem;
+        padding: .75rem .55rem .75rem;
+        margin-block: .85rem .45rem;
+        margin-inline: -.55rem;
     }
-    .horama-figures figure { scroll-snap-align: start; scroll-margin-inline: .4rem; }
+    .horama-figures figure { scroll-snap-align: start; scroll-margin-inline: .55rem; }
     .project-video-stack { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -672,7 +673,6 @@ figcaption { margin-top: .35rem; color: var(--muted); font-size: .86rem; }
     font-size: .87rem;
     font-weight: 700;
 }
-.city-detail-link .figure-zoom { flex: none; inline-size: auto; }
 .city-detail-link img {
     width: 3.3rem;
     flex: none;
@@ -760,6 +760,7 @@ figcaption { margin-top: .35rem; color: var(--muted); font-size: .86rem; }
 .figure-zoom {
     position: relative;
     display: block;
+    z-index: var(--figure-feedback, 0);
     inline-size: 100%;
     padding: 0;
     border: 0;
@@ -772,78 +773,56 @@ figcaption { margin-top: .35rem; color: var(--muted); font-size: .86rem; }
 .figure-zoom::after {
     content: "";
     position: absolute;
-    inset: -2px;
-    border: 1px solid var(--accent);
-    opacity: 0;
-    pointer-events: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .figure-zoom {
-        cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2221%22%20height%3D%2221%22%20viewBox%3D%220%200%2021%2021%22%3E%3Cdefs%3E%3Cpath%20id%3D%22loupe%22%20d%3D%22M13%2013l5%205M14.5%209a5.5%205.5%200%201%201-11%200%205.5%205.5%200%200%201%2011%200Z%22%2F%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23loupe%22%20fill%3D%22none%22%20stroke%3D%22%23f5f0e7%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cuse%20href%3D%22%23loupe%22%20fill%3D%22none%22%20stroke%3D%22%23a62d20%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") 9 9, pointer;
-    }
-
-    .figure-zoom:hover::after { opacity: 1; }
-    main a:hover, .site-footer a:hover { color: var(--ink); }
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .figure-zoom::after { transition: opacity 125ms ease; }
-}
-
-.campaign-figures .figure-zoom {
-    z-index: var(--campaign-feedback, 0);
-}
-
-.campaign-figures .figure-zoom::after {
     inset: 0;
-    border: 0;
     outline: 2px solid var(--accent);
     outline-offset: 4px;
     box-shadow: 0 6px 18px rgb(25 24 23 / .14);
-    opacity: var(--campaign-feedback, 0);
-}
-
-.campaign-figures .figure-zoom[aria-haspopup="dialog"]::before {
-    content: "";
-    position: absolute;
-    inset-block-start: .5rem;
-    inset-inline-end: .5rem;
-    inline-size: 1.75rem;
-    block-size: 1.75rem;
-    background: var(--paper) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23a62d20%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%204H4v5m11-5h5v5M4%2015v5h5m11-5v5h-5%22%2F%3E%3C%2Fsvg%3E") center / 1rem no-repeat;
-    opacity: var(--campaign-feedback, 0);
+    opacity: var(--figure-feedback, 0);
     pointer-events: none;
 }
 
-.campaign-figures figcaption { color: var(--campaign-caption, var(--muted)); }
-
-.campaign-figures .figure-zoom:focus-visible { outline: none; }
-
-.campaign-figures figure:has(> .figure-zoom:enabled:focus-visible) {
-    --campaign-feedback: 1;
-    --campaign-caption: var(--accent);
+.figure-zoom[aria-haspopup="dialog"]::before {
+    content: "";
+    position: absolute;
+    inset-block-start: min(.5rem, 8%);
+    inset-inline-end: min(.5rem, 8%);
+    inline-size: min(1.75rem, 45%);
+    aspect-ratio: 1;
+    background: var(--paper) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23a62d20%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%204H4v5m11-5h5v5M4%2015v5h5m11-5v5h-5%22%2F%3E%3C%2Fsvg%3E") center / 58% no-repeat;
+    opacity: var(--figure-feedback, 0);
+    pointer-events: none;
 }
 
+figure:has(.figure-zoom) > figcaption { color: var(--figure-caption, var(--muted)); }
+figure:has(.figure-zoom) > figcaption strong { color: var(--figure-caption, var(--ink)); }
+
+.figure-zoom:focus-visible {
+    --figure-feedback: 1;
+    outline: none;
+}
+
+figure:has(.figure-zoom:focus-visible) > figcaption { --figure-caption: var(--accent); }
+
 @media (hover: hover) and (pointer: fine) {
-    .campaign-figures figure:has(> .figure-zoom:enabled:hover) {
-        --campaign-feedback: 1;
-        --campaign-caption: var(--accent);
+    .figure-zoom:enabled {
+        cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2221%22%20height%3D%2221%22%20viewBox%3D%220%200%2021%2021%22%3E%3Cdefs%3E%3Cpath%20id%3D%22loupe%22%20d%3D%22M13%2013l5%205M14.5%209a5.5%205.5%200%201%201-11%200%205.5%205.5%200%200%201%2011%200Z%22%2F%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23loupe%22%20fill%3D%22none%22%20stroke%3D%22%23f5f0e7%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cuse%20href%3D%22%23loupe%22%20fill%3D%22none%22%20stroke%3D%22%23a62d20%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") 9 9, pointer;
     }
+
+    .figure-zoom:enabled:hover { --figure-feedback: 1; }
+    figure:has(.figure-zoom:enabled:hover) > figcaption { --figure-caption: var(--accent); }
+    main a:hover, .site-footer a:hover { color: var(--ink); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .campaign-figures .figure-zoom {
-        transform: translateY(calc(-3px * var(--campaign-feedback, 0))) scale(calc(1 + .015 * var(--campaign-feedback, 0)));
+    .figure-zoom {
+        transform: translateY(calc(-3px * var(--figure-feedback, 0))) scale(calc(1 + .015 * var(--figure-feedback, 0)));
         transition: transform 200ms var(--ease-out);
     }
 
-    .campaign-figures .figure-zoom::before,
-    .campaign-figures .figure-zoom::after {
-        transition: opacity 200ms var(--ease-out);
-    }
+    .figure-zoom::before, .figure-zoom::after { transition: opacity 200ms var(--ease-out); }
 
-    .campaign-figures figcaption { transition: color 200ms ease; }
+    figure:has(.figure-zoom) > figcaption,
+    figure:has(.figure-zoom) > figcaption strong { transition: color 200ms ease; }
 }
 
 html:has(.figure-gallery[open]) { overflow: hidden; scrollbar-gutter: stable; }

@@ -134,9 +134,11 @@
 
 (() => {
     const dialog = document.getElementById('figure-gallery');
-    const thumbnails = [...document.querySelectorAll('.figure-zoom')];
+    const triggers = [...document.querySelectorAll('#main [aria-controls="figure-gallery"]')];
     if (typeof dialog.showModal !== 'function') {
-        for (const thumbnail of thumbnails) thumbnail.disabled = true;
+        for (const trigger of triggers) {
+            if (trigger instanceof HTMLButtonElement) trigger.disabled = true;
+        }
         return;
     }
 
@@ -163,8 +165,9 @@
 
     function showImage() {
         const trigger = items[index];
-        const thumbnail = trigger.querySelector('img');
-        const label = trigger.closest('figure')?.querySelector('figcaption');
+        const figure = trigger.closest('figure');
+        const thumbnail = trigger.querySelector('img') || figure.querySelector('img');
+        const label = figure.querySelector('figcaption');
         const description = trigger.dataset.previewCaption || label?.querySelector('strong')?.textContent
             || label?.textContent || thumbnail.alt;
         caption.textContent = description.replace(/\s+/g, ' ').trim();
@@ -174,7 +177,7 @@
         image.hidden = true;
         message.hidden = true;
 
-        const source = thumbnail.currentSrc || thumbnail.src;
+        const source = trigger instanceof HTMLAnchorElement ? trigger.href : (thumbnail.currentSrc || thumbnail.src);
         if (image.src !== source) image.src = source;
         if (image.complete) finishImage();
     }
@@ -192,11 +195,13 @@
             || event.clientY < bounds.top || event.clientY >= bounds.bottom;
     }
 
-    for (const thumbnail of thumbnails) {
-        thumbnail.addEventListener('click', () => {
+    for (const trigger of triggers) {
+        trigger.addEventListener('click', event => {
+            if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
             if (dialog.open) return;
-            opener = thumbnail;
-            items = thumbnails.filter(item => !item.closest('[hidden]'));
+            opener = trigger;
+            items = triggers.filter(item => !item.closest('[hidden]'));
             index = items.indexOf(opener);
             previous.disabled = next.disabled = items.length < 2;
 

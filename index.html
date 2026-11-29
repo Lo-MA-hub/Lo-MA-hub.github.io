@@ -17,8 +17,9 @@
     <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css?v=furnished">
-    <link rel="stylesheet" href="floorplan.css?v=furnished">
+    <link rel="stylesheet" href="style.css?v=portrait-backing">
+    <link rel="stylesheet" href="floorplan.css?v=research-focus">
+    <link rel="stylesheet" href="architectural-background.css?v=softer-plan">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -38,18 +39,121 @@
     </script>
     <script src="publications.js" defer></script>
     <script src="image-preview.js" defer></script>
+    <script src="research-focus.js" defer></script>
+    <script src="architectural-background.js?v=softer-plan" defer></script>
     <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
     <script type="module" src="floorplan.js?v=furnished"></script>
 </head>
 <body>
+    <svg class="architectural-background" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <filter id="architecture-feather" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                <feGaussianBlur id="architecture-blur" stdDeviation="12"/>
+            </filter>
+            <mask id="architecture-clearance" maskUnits="userSpaceOnUse" mask-type="luminance">
+                <rect width="100%" height="100%" fill="white"/>
+                <g filter="url(#architecture-feather)">
+                    <g id="architecture-regions" fill="black"></g>
+                </g>
+            </mask>
+        </defs>
+        <g class="architecture-ink">
+            <svg class="architecture-plan" width="100%" height="100%" viewBox="0 0 1600 1040" preserveAspectRatio="xMidYMid slice">
+                <g class="plan-walls">
+                    <path d="M-70 122H220V58H572V122H875V61H1215V122H1488V404H1655
+                             M-70 137H235V73H557V137H890V76H1200V137H1473V419H1655
+                             M-70 868H183V923H510V870H808V968H1113V876H1488V573H1655
+                             M-70 853H198V908H495V855H823V953H1098V861H1473V558H1655"/>
+                    <path d="M231 81V293M243 81V293M231 366V529M243 366V517
+                             M564 130V313M576 135V313M564 385V532M576 385V532
+                             M882 83V277M894 83V277M882 356V534M894 356V522
+                             M1206 142V289M1218 142V289M1206 365V524M1218 365V524"/>
+                    <path d="M-65 517H329M-65 529H329M407 517H729M407 529H729
+                             M807 517H1000M807 529H1000M1079 517H1278M1079 529H1278
+                             M1360 517H1495M1360 529H1495
+                             M191 534V671M203 534V671M191 745V853M203 745V853
+                             M504 535V654M516 535V654M504 733V854M516 733V854
+                             M813 534V665M825 534V665M813 746V852M825 746V852
+                             M1105 534V645M1117 534V645M1105 724V853M1117 724V853"/>
+                </g>
+                <g class="plan-openings">
+                    <path d="M231 293H158A73 73 0 0 0 231 366M564 313H492A72 72 0 0 0 564 385
+                             M882 277H803A79 79 0 0 0 882 356M1206 289H1130A76 76 0 0 0 1206 365
+                             M329 529V607A78 78 0 0 0 407 529M729 529V607A78 78 0 0 0 807 529
+                             M1000 529V608A79 79 0 0 0 1079 529M1278 529V611A82 82 0 0 0 1360 529
+                             M191 671H117A74 74 0 0 0 191 745M504 654H425A79 79 0 0 0 504 733
+                             M813 665H732A81 81 0 0 0 813 746M1105 645H1026A79 79 0 0 0 1105 724"/>
+                    <path d="M271 58H463V73H271ZM271 65.5H463M343 58V73M392 58V73
+                             M625 122H805V137H625ZM625 129.5H805M687 122V137M746 122V137
+                             M943 61H1147V76H943ZM943 68.5H1147M1011 61V76M1079 61V76
+                             M1290 122H1421V137H1290ZM1290 129.5H1421M1355 122V137
+                             M253 908H446V923H253ZM253 915.5H446M317 908V923M380 908V923
+                             M871 953H1049V968H871ZM871 960.5H1049M931 953V968M990 953V968
+                             M1256 861H1401V876H1256ZM1256 868.5H1401M1328 861V876"/>
+                </g>
+                <g class="plan-inferred">
+                    <path d="M-40 286H97V441H128M100 442H-30M104 144V286
+                             M249 392H407V478H545M414 391V310H553
+                             M582 240H695V371H867M705 369V484H859
+                             M901 303H1000V391H1196M1010 392V500
+                             M1226 300H1355V404H1467M1355 304V208H1461
+                             M210 751H343V894M352 749H497
+                             M526 571H644V694H804M654 696V848
+                             M832 786H946V907H1095M949 782H1096
+                             M1125 777H1247V853M1247 777H1462"/>
+                </g>
+                <g class="plan-detail plan-furniture">
+                    <rect x="276" y="128" width="154" height="210" rx="7"/>
+                    <rect x="289" y="144" width="58" height="46" rx="5"/>
+                    <rect x="358" y="144" width="58" height="46" rx="5"/>
+                    <path d="M276 201H430M444 132h55v51h-55ZM444 282h55v51h-55Z"/>
+                    <rect x="640" y="161" width="113" height="55" rx="5"/>
+                    <path d="M660 216v27h74v-27M680 224v12h34v-12"/>
+                    <rect x="928" y="119" width="179" height="57" rx="10"/>
+                    <path d="M944 120v56M1088 120v56M971 130v39M1027 130v39"/>
+                    <ellipse cx="1026" cy="225" rx="62" ry="29"/>
+                    <rect x="1260" y="155" width="162" height="59" rx="5"/>
+                    <path d="M1272 168h30v31h-30ZM1381 166h30v31h-30ZM1316 171h51v24h-51Z"/>
+                    <rect x="286" y="640" width="154" height="96" rx="8"/>
+                    <path d="M304 640v-33h44v33m30 0v-33h44v33m-118 96v34h44v-34m30 0v34h44v-34"/>
+                    <path d="M550 552h183v45H550ZM568 562h47v25h-47ZM668 562h50v25h-50Z"/>
+                    <path d="M861 553h155v55H861ZM876 554v54M1002 554v54M911 562v38M963 562v38"/>
+                    <ellipse cx="949" cy="668" rx="51" ry="35"/>
+                    <rect x="1323" y="611" width="110" height="186" rx="6"/>
+                    <path d="M1336 625h81v44h-81ZM1323 682h110"/>
+                </g>
+                <g class="plan-detail plan-dimensions">
+                    <path d="M-30 105V38M220 48V30M572 48V30M-30 37H572
+                             M-36 43l12-12M214 43l12-12M566 43l12-12
+                             M572 105V98M875 105V98M572 102H875M566 108l12-12M869 108l12-12
+                             M231 483V449M564 483V449M231 460H564M225 466l12-12M558 466l12-12
+                             M576 483V449M882 483V449M576 460H882M570 466l12-12M876 466l12-12
+                             M1206 484V449M1473 484V449M1206 460H1473M1200 466l12-12M1467 466l12-12
+                             M72 530H39M72 853H39M52 530V853M46 536l12-12M46 859l12-12
+                             M824 981V1010M1110 981V1010M1488 890V1010M824 999H1488
+                             M818 1005l12-12M1104 1005l12-12M1482 1005l12-12"/>
+                    <text x="117" y="28">4 250</text>
+                    <text x="684" y="93">3 450</text>
+                    <text x="367" y="451">3 600</text>
+                    <text x="697" y="451">3 300</text>
+                    <text x="1312" y="451">2 800</text>
+                    <text x="45" y="714" transform="rotate(-90 45 714)">3 900</text>
+                    <text x="932" y="990">3 250</text>
+                    <text x="1269" y="990">4 100</text>
+                </g>
+                <path class="plan-detail plan-guides" d="M220 -40V1040M572 -40V1040M882 -40V1040M1206 -40V1040M-80 517H1650M-80 868H1650"/>
+            </svg>
+        </g>
+    </svg>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
         <div class="site-header-inner shell">
-            <a class="wordmark" href="./" aria-current="page">Peijie Ma</a>
+            <a class="wordmark" href="#" aria-current="page">Peijie Ma</a>
             <nav aria-label="Primary">
                 <a href="#education-title">Education</a>
-                <a href="#projects-title">Research</a>
+                <a href="#focus-title">Research</a>
                 <a href="#publications-title">Publications</a>
+                <a href="#teaching-title">Experience</a>
                 <a href="assets/cv.pdf?v=20261123">CV</a>
             </nav>
         </div>
@@ -64,8 +168,9 @@
                 <p class="research-aim">I’m interested in reconstructing editable scenes from incomplete visual and wireless measurements, then testing their predictions against independent field data.</p>
                 <p class="personal-note">Outside the lab, I enjoy rock climbing and working through math problems.</p>
                 <p class="contact-emails">
-                    <span>peijiema.max@gmail.com</span>
-                    <span>pm3688@nyu.edu</span>
+                    <strong>Email:</strong>
+                    <a href="mailto:peijiema.max@gmail.com">peijiema.max@gmail.com</a>
+                    <a href="mailto:pm3688@nyu.edu">pm3688@nyu.edu</a>
                 </p>
                 <div class="link-row">
                     <a href="https://github.com/Lo-MA-hub">GitHub</a>
@@ -94,74 +199,78 @@
             </dl>
         </section>
 
-        <section class="page-section profile-section" aria-labelledby="teaching-title">
-            <h2 id="teaching-title">Teaching Experience</h2>
-            <div class="teaching-content">
-                <dl class="academic-rows">
-                    <div>
-                        <dt>Teaching Assistant, Intro to ECE (ECE 1002)<span class="role-dates">Feb 2025–present</span></dt>
-                        <dd>Helped write and edit an introductory ECE and computer science textbook, designed 13 weekly assignments and solutions, and mentored 160 students.</dd>
-                    </div>
-                    <div>
-                        <dt>Math Tutor, Brooklyn Math Tutoring Center<span class="role-dates">Jan–May 2026</span></dt>
-                        <dd>Provided five hours of drop-in tutoring per week for NYU Tandon undergraduates.</dd>
-                    </div>
-                    <div>
-                        <dt>Personal Math Tutor<span class="role-dates">Part-time · Started in high school</span></dt>
-                        <dd>Tutored students in algebra, functions, and geometry, using lesson handouts, diagrams, and practice problems.</dd>
-                    </div>
-                </dl>
-
-                <section class="teaching-materials" aria-labelledby="tutoring-materials-title">
-                    <h3 id="tutoring-materials-title">Selected Math Tutoring Materials</h3>
-                    <div class="teaching-materials-grid">
-                        <figure class="teaching-sample">
-                            <a href="assets/teaching/sequences.webp" data-image-preview="Sequences and Series · Page 2">
-                                <img src="assets/teaching/sequences.webp" width="866" height="1120" loading="lazy" decoding="async" alt="Preview of Sequences and Series, page 2">
-                            </a>
-                            <figcaption>
-                                <strong>Sequences and Series</strong>
-                                <span>Sequence formulas, derivations, and practice problems.</span>
-                                <a class="text-link" href="assets/teaching/sequences.pdf" target="_blank" rel="noopener" aria-label="Open PDF: Sequences and Series">Open PDF <span aria-hidden="true">↗</span></a>
-                            </figcaption>
-                        </figure>
-                        <figure class="teaching-sample">
-                            <a href="assets/teaching/coordinate-geometry-and-conics.webp" data-image-preview="Distance, Midpoint, and Conic Sections · Page 2">
-                                <img src="assets/teaching/coordinate-geometry-and-conics.webp" width="866" height="1120" loading="lazy" decoding="async" alt="Preview of Distance, Midpoint, and Conic Sections, page 2">
-                            </a>
-                            <figcaption>
-                                <strong>Distance, Midpoint, and Conic Sections</strong>
-                                <span>Coordinate formulas and an introduction to four types of conics.</span>
-                                <a class="text-link" href="assets/teaching/coordinate-geometry-and-conics.pdf" target="_blank" rel="noopener" aria-label="Open PDF: Distance, Midpoint, and Conic Sections">Open PDF <span aria-hidden="true">↗</span></a>
-                            </figcaption>
-                        </figure>
-                        <figure class="teaching-sample">
-                            <a href="assets/teaching/properties-and-tests-for-squares.webp" data-image-preview="Properties and Tests for Squares · Page 1">
-                                <img src="assets/teaching/properties-and-tests-for-squares.webp" width="866" height="1120" loading="lazy" decoding="async" alt="Preview of Properties and Tests for Squares, page 1">
-                            </a>
-                            <figcaption>
-                                <strong>Properties and Tests for Squares</strong>
-                                <span>A quadrilateral comparison table and illustrated geometry exercises.</span>
-                                <a class="text-link" href="assets/teaching/properties-and-tests-for-squares.pdf" target="_blank" rel="noopener" aria-label="Open PDF: Properties and Tests for Squares">Open PDF <span aria-hidden="true">↗</span></a>
-                            </figcaption>
-                        </figure>
-                        <figure class="teaching-sample">
-                            <a href="assets/teaching/inverse-proportional-functions.webp" data-image-preview="Inverse Proportional Functions · Page 5">
-                                <img src="assets/teaching/inverse-proportional-functions.webp" width="792" height="1120" loading="lazy" decoding="async" alt="Preview of Inverse Proportional Functions, page 5">
-                            </a>
-                            <figcaption>
-                                <strong>Inverse Proportional Functions</strong>
-                                <span>A visual comparison of the graphs for positive and negative constants.</span>
-                                <a class="text-link" href="assets/teaching/inverse-proportional-functions.pdf" target="_blank" rel="noopener" aria-label="Open PDF: Inverse Proportional Functions">Open PDF <span aria-hidden="true">↗</span></a>
-                            </figcaption>
-                        </figure>
-                    </div>
-                </section>
-            </div>
-        </section>
-
-        <section class="page-section" id="analytics-section" aria-labelledby="focus-title">
+        <section class="page-section research-section" id="analytics-section" aria-labelledby="focus-title">
             <h2 id="focus-title">Research Focus</h2>
+            <div class="research-opening">
+                <div class="research-introduction">
+                    <p>Every room we walk into hides much of itself from view. Yet we piece together what we see, hear, and feel, drawing on past experiences to form a coherent understanding of the space around us.</p>
+                    <p>Sound carrying from an adjacent room can hint at a doorway out of sight, while a glimpse of an object may be enough for us to infer its hidden geometry.</p>
+                    <p class="research-question">How can machines develop a similar ability to reconstruct and understand the 3D physical world from incomplete, multimodal observations?</p>
+                </div>
+                <figure class="context-figure">
+                    <svg viewBox="0 0 480 356" role="img" aria-labelledby="context-mark-title" fill="currentColor">
+                        <title id="context-mark-title">A above and C below a shared red mark, with 12 to its left and 14 to its right</title>
+                        <path fill-rule="evenodd" d="M199 97 231 20h19l32 77h-20l-8-21h-29l-8 21zm33-37h16l-8-22z"/>
+                        <path d="M46 130h17v94H46zm27 0h35c19 0 31 10 31 25 0 10-5 17-16 28l-24 24h42v17H72v-16l40-41c6-6 9-10 9-15 0-4-4-6-12-6H73z"/>
+                        <path class="context-mark" d="M201 130h17v94h-17zm25 0h30c18 0 30 10 30 24 0 10-5 18-13 22 10 4 16 12 16 23 0 15-12 25-31 25h-32v-17h30c9 0 14-4 14-11 0-6-5-10-14-10h-30v-17h29c8 0 12-4 12-11 0-7-4-11-12-11h-29z"/>
+                        <path d="M343 130h17v94h-17zm70 0h21l-43 48h24v-19l17-17v36h9v17h-9v29h-17v-29h-43v-15z"/>
+                        <path d="M279 254h-35c-26 0-45 18-45 44s19 44 45 44h35v-18h-34c-17 0-27-10-27-26s10-26 27-26h34z"/>
+                    </svg>
+                    <figcaption>The same mark reads as <strong>B</strong> down the column and <strong>13</strong> across the row. <a href="https://doi.org/10.1080/00221309.1955.9710133">Bruner &amp; Minturn (1955)</a></figcaption>
+                </figure>
+            </div>
+            <div class="scene-equation-scroll">
+                <div class="scene-equation" role="group" aria-label="Bayes’ rule for scene reconstruction. The posterior is proportional to the likelihood times the prior.">
+                    <button type="button" class="equation-term" aria-expanded="false" aria-controls="scene-posterior">
+                        <span class="equation-expression" aria-hidden="true">
+                            <math>
+                            <mrow>
+                                <mi>p</mi><mo>(</mo><mi>S</mi><mo>∣</mo>
+                                <msub><mi>O</mi><mi>v</mi></msub><mo>,</mo>
+                                <msub><mi>O</mi><mi>a</mi></msub><mo>,</mo>
+                                <msub><mi>O</mi><mi>t</mi></msub><mo>)</mo>
+                            </mrow>
+                            </math>
+                            <svg class="equation-brace" aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none">
+                                <path d="M1 1C3 1 3 5 7 5H44C48 5 48 9 50 9C52 9 52 5 56 5H93C97 5 97 1 99 1" vector-effect="non-scaling-stroke"/>
+                            </svg>
+                        </span>
+                        <span class="equation-term-label">Posterior scene distribution</span>
+                    </button>
+                    <math class="equation-operator" aria-hidden="true"><mo>∝</mo></math>
+                    <button type="button" class="equation-term" aria-expanded="false" aria-controls="scene-likelihood">
+                        <span class="equation-expression" aria-hidden="true">
+                            <math>
+                            <mrow>
+                                <mi>p</mi><mo>(</mo><msub><mi>O</mi><mi>v</mi></msub><mo>,</mo>
+                                <msub><mi>O</mi><mi>a</mi></msub><mo>,</mo>
+                                <msub><mi>O</mi><mi>t</mi></msub><mo>∣</mo><mi>S</mi><mo>)</mo>
+                            </mrow>
+                            </math>
+                            <svg class="equation-brace" aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none">
+                                <path d="M1 1C3 1 3 5 7 5H44C48 5 48 9 50 9C52 9 52 5 56 5H93C97 5 97 1 99 1" vector-effect="non-scaling-stroke"/>
+                            </svg>
+                        </span>
+                        <span class="equation-term-label">Multimodal likelihood</span>
+                    </button>
+                    <button type="button" class="equation-term" aria-expanded="false" aria-controls="scene-prior">
+                        <span class="equation-expression" aria-hidden="true">
+                            <math>
+                            <mrow><mi>p</mi><mo>(</mo><mi>S</mi><mo>)</mo></mrow>
+                            </math>
+                            <svg class="equation-brace" aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none">
+                                <path d="M1 1C3 1 3 5 7 5H44C48 5 48 9 50 9C52 9 52 5 56 5H93C97 5 97 1 99 1" vector-effect="non-scaling-stroke"/>
+                            </svg>
+                        </span>
+                        <span class="equation-term-label">Prior knowledge</span>
+                    </button>
+                </div>
+            </div>
+            <div class="equation-explanations" aria-live="polite">
+                <p id="scene-posterior" hidden>Given what we see, hear, and feel, which 3D scenes <var>S</var> are most plausible?</p>
+                <p id="scene-likelihood" hidden>For a candidate scene <var>S</var>, how likely are the visual (<var>O<sub>v</sub></var>), auditory (<var>O<sub>a</sub></var>), and tactile (<var>O<sub>t</sub></var>) observations?</p>
+                <p id="scene-prior" hidden>Before observing the room, what do we already know about how spaces and objects tend to be arranged?</p>
+            </div>
             <dl class="focus-grid">
                 <div>
                     <dt>3D reconstruction</dt>
@@ -178,7 +287,7 @@
             </dl>
         </section>
 
-        <section class="page-section" aria-labelledby="projects-title">
+        <section class="page-section research-section" aria-labelledby="projects-title">
             <h2 id="projects-title"><span id="featured-title">Featured Projects</span></h2>
             <nav class="link-row project-index" aria-label="Featured projects">
                 <a href="#floorplan-project">Floorplan to 3D</a>
@@ -193,15 +302,15 @@
                         <div class="project-story">
                             <h3 id="floorplan-heading">Floorplan to 3D</h3>
                             <p class="project-intro">Furniture-aware indoor reconstruction from a single floorplan image.</p>
-                            <p class="project-description">The pipeline turns raster floorplans into editable 3D scenes with walls, door and window openings, and furniture.</p>
+                            <p class="project-description" id="problem">A floorplan encodes room geometry and furniture as pixels and symbols. The pipeline recovers these features from the raster image and assembles an editable 3D scene with walls, door and window openings, and furniture.</p>
                             <dl class="project-notes">
-                                <div id="problem">
-                                    <dt>Problem</dt>
-                                    <dd>A floorplan encodes room geometry and furniture as pixels and symbols. The reconstruction needs to recover these features and assemble them into a coherent scene.</dd>
-                                </div>
                                 <div id="contribution">
                                     <dt>My Contribution</dt>
                                     <dd>I connected multi-task CNN parsing to enclosure-preserving wall repair and vectorization using thinning, polyline simplification, corner detection, and orientation snapping. I built the Python and Blender pipeline to set metric scale, create the structure, and place furniture.</dd>
+                                </div>
+                                <div>
+                                    <dt>Related Work</dt>
+                                    <dd>Kalervo et al. introduced a multi-task floorplan parser and a dataset with polygon annotations. I used their test split to compare the recovered wall geometry against the annotations. <a href="https://arxiv.org/abs/1904.01920">CubiCasa5K paper</a></dd>
                                 </div>
                             </dl>
                         </div>
@@ -301,6 +410,10 @@
                                     <dt>Team Evaluation</dt>
                                     <dd>For a 700 m² factory, reconstruction took 16 hours using the automated workflow and about two months using the manual workflow. Across 12 measured links at 6.75 and 16.95 GHz, matched multipath-component power RMSE was 2.28 dB for HoRAMA and 2.18 dB for the manual model.</dd>
                                 </div>
+                                <div>
+                                    <dt>Related Work</dt>
+                                    <dd>A companion study characterized path loss and delay spread in the same NYU MakerSpace factory used to validate HoRAMA. <a href="https://arxiv.org/abs/2411.03565">Factory measurement study</a></dd>
+                                </div>
                             </dl>
                         </div>
                         <div class="project-evidence">
@@ -381,7 +494,7 @@
                                 </div>
                                 <div>
                                     <dt>Related Work</dt>
-                                    <dd>Our SPARC study uses a sparse residual model to estimate per-path power corrections from a completed ray-tracing run.</dd>
+                                    <dd>Our SPARC study uses a sparse residual model to estimate per-path power corrections from a completed ray-tracing run. <a href="https://arxiv.org/abs/2609.06077">SPARC preprint</a></dd>
                                 </div>
                             </dl>
                         </div>
@@ -439,6 +552,14 @@
                                 <div>
                                     <dt>My Contribution</dt>
                                     <dd>I contributed to the measurement campaigns, processed over 170 GB of data to extract power delay profiles, and built statistical channel models from more than 100 TX/RX location pairs.</dd>
+                                </div>
+                                <div>
+                                    <dt>Team Evaluation</dt>
+                                    <dd>The outdoor campaign covered 20 Brooklyn locations at transmitter–receiver separations of 40–880 m. At the NYU MakerSpace, the team measured 12 links and found line-of-sight path loss exponents below 2 at both frequencies.</dd>
+                                </div>
+                                <div>
+                                    <dt>Related Work</dt>
+                                    <dd>A companion study measured how much common materials and partitions, including drywall and low-emissivity glass, attenuate signals at the same two frequencies. <a href="https://arxiv.org/abs/2405.01362">Building penetration loss study</a></dd>
                                 </div>
                             </dl>
                         </div>
@@ -515,6 +636,10 @@
                                 <div>
                                     <dt>My Contribution</dt>
                                     <dd>I used GIS data, Python, and Blender to build the 3D site models. The floor-level reconstructions capture walls, partitions, openings, and selected furnishings.</dd>
+                                </div>
+                                <div>
+                                    <dt>Related Work</dt>
+                                    <dd>Site-specific ray tracing uses 3D scene geometry to predict signal paths for comparison with field measurements. <a href="#nyuray">NYURay project</a></dd>
                                 </div>
                             </dl>
                         </header>
@@ -741,7 +866,73 @@
             <a class="text-link" href="publications.bib" download>Download all BibTeX</a>
         </section>
 
-        <section class="page-section academic-section" aria-labelledby="industry-title">
+        <section class="page-section profile-section" aria-labelledby="teaching-title">
+            <h2 id="teaching-title">Teaching Experience</h2>
+            <div class="teaching-content">
+                <dl class="academic-rows">
+                    <div>
+                        <dt>Teaching Assistant, Intro to ECE (ECE 1002)<span class="role-dates">Feb 2025–present</span></dt>
+                        <dd>Helped write and edit an introductory ECE and computer science textbook, designed 13 weekly assignments and solutions, and mentored 160 students.</dd>
+                    </div>
+                    <div>
+                        <dt>Math Tutor, Brooklyn Math Tutoring Center<span class="role-dates">Jan–May 2026</span></dt>
+                        <dd>Provided five hours of drop-in tutoring per week for NYU Tandon undergraduates.</dd>
+                    </div>
+                    <div>
+                        <dt>Personal Math Tutor<span class="role-dates">Part-time · Started in high school</span></dt>
+                        <dd>Tutored students in algebra, functions, and geometry, using lesson handouts, diagrams, and practice problems.</dd>
+                    </div>
+                </dl>
+
+                <section class="teaching-materials" aria-labelledby="tutoring-materials-title">
+                    <h3 id="tutoring-materials-title">Selected Math Tutoring Materials</h3>
+                    <div class="teaching-materials-grid">
+                        <figure class="teaching-sample">
+                            <a href="assets/teaching/sequences.webp" data-image-preview="Sequences and Series · Page 2">
+                                <img src="assets/teaching/sequences.webp" width="866" height="1120" loading="lazy" decoding="async" alt="Preview of Sequences and Series, page 2">
+                            </a>
+                            <figcaption>
+                                <strong>Sequences and Series</strong>
+                                <span>Sequence formulas, derivations, and practice problems.</span>
+                                <a class="text-link" href="assets/teaching/sequences.pdf" target="_blank" rel="noopener" aria-label="Open PDF: Sequences and Series">Open PDF <span aria-hidden="true">↗</span></a>
+                            </figcaption>
+                        </figure>
+                        <figure class="teaching-sample">
+                            <a href="assets/teaching/coordinate-geometry-and-conics.webp" data-image-preview="Distance, Midpoint, and Conic Sections · Page 2">
+                                <img src="assets/teaching/coordinate-geometry-and-conics.webp" width="866" height="1120" loading="lazy" decoding="async" alt="Preview of Distance, Midpoint, and Conic Sections, page 2">
+                            </a>
+                            <figcaption>
+                                <strong>Distance, Midpoint, and Conic Sections</strong>
+                                <span>Coordinate formulas and an introduction to four types of conics.</span>
+                                <a class="text-link" href="assets/teaching/coordinate-geometry-and-conics.pdf" target="_blank" rel="noopener" aria-label="Open PDF: Distance, Midpoint, and Conic Sections">Open PDF <span aria-hidden="true">↗</span></a>
+                            </figcaption>
+                        </figure>
+                        <figure class="teaching-sample">
+                            <a href="assets/teaching/properties-and-tests-for-squares.webp" data-image-preview="Properties and Tests for Squares · Page 1">
+                                <img src="assets/teaching/properties-and-tests-for-squares.webp" width="866" height="1120" loading="lazy" decoding="async" alt="Preview of Properties and Tests for Squares, page 1">
+                            </a>
+                            <figcaption>
+                                <strong>Properties and Tests for Squares</strong>
+                                <span>A quadrilateral comparison table and illustrated geometry exercises.</span>
+                                <a class="text-link" href="assets/teaching/properties-and-tests-for-squares.pdf" target="_blank" rel="noopener" aria-label="Open PDF: Properties and Tests for Squares">Open PDF <span aria-hidden="true">↗</span></a>
+                            </figcaption>
+                        </figure>
+                        <figure class="teaching-sample">
+                            <a href="assets/teaching/inverse-proportional-functions.webp" data-image-preview="Inverse Proportional Functions · Page 5">
+                                <img src="assets/teaching/inverse-proportional-functions.webp" width="792" height="1120" loading="lazy" decoding="async" alt="Preview of Inverse Proportional Functions, page 5">
+                            </a>
+                            <figcaption>
+                                <strong>Inverse Proportional Functions</strong>
+                                <span>A visual comparison of the graphs for positive and negative constants.</span>
+                                <a class="text-link" href="assets/teaching/inverse-proportional-functions.pdf" target="_blank" rel="noopener" aria-label="Open PDF: Inverse Proportional Functions">Open PDF <span aria-hidden="true">↗</span></a>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <section class="page-section profile-section" aria-labelledby="industry-title">
             <h2 id="industry-title">Industry Experience</h2>
             <dl class="academic-rows">
                 <div>
@@ -790,8 +981,9 @@
     <footer class="site-footer shell">
         <a class="wordmark" href="./">Peijie Ma</a>
         <p class="contact-emails">
-            <span>peijiema.max@gmail.com</span>
-            <span>pm3688@nyu.edu</span>
+            <strong>Email:</strong>
+            <a href="mailto:peijiema.max@gmail.com">peijiema.max@gmail.com</a>
+            <a href="mailto:pm3688@nyu.edu">pm3688@nyu.edu</a>
         </p>
         <div class="link-row">
             <a href="assets/cv.pdf?v=20261123">CV</a>

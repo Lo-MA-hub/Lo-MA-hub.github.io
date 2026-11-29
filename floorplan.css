@@ -1,7 +1,7 @@
 .floorplan-details { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); }
 
 .project-section { padding-block: 1.35rem; border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
-.project-section h4 { margin: 0 0 .7rem; font-size: clamp(1.45rem, 2.7vw, 2.2rem); line-height: 1.08; letter-spacing: -.04em; }
+.project-section h4 { margin: 0 0 .7rem; font-size: clamp(1.12rem, 1.8vw, 1.65rem); line-height: 1.15; letter-spacing: -.025em; }
 .project-section > p { max-width: 73ch; }
 
 .method-steps {

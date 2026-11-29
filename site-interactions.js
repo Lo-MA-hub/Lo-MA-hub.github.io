@@ -133,176 +133,101 @@
 })();
 
 (() => {
-    const header = document.querySelector('.site-header');
-    const preview = document.createElement('figure');
-    const image = document.createElement('img');
-    const caption = document.createElement('figcaption');
-    preview.className = 'hover-image-preview';
-    preview.setAttribute('aria-hidden', 'true');
-    image.alt = '';
-    preview.append(image, caption);
-    header.before(preview);
-    const wideScreen = window.matchMedia('(min-width: 42rem)');
-    const precisePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const hoverDelay = 55;
-    const leaveDelay = 200;
-    let activeLink;
-    let suppressedLink;
-    let pointerX;
-    let pointerY;
-    let showTimer;
-    let hideTimer;
-
-    function hidePreview() {
-        window.clearTimeout(hideTimer);
-        activeLink?.removeAttribute('data-preview-active');
-        activeLink = undefined;
-        preview.classList.remove('is-visible');
+    const dialog = document.getElementById('figure-gallery');
+    const thumbnails = [...document.querySelectorAll('.figure-zoom')];
+    if (typeof dialog.showModal !== 'function') {
+        for (const thumbnail of thumbnails) thumbnail.disabled = true;
+        return;
     }
 
-    function pointerIsWithin(link) {
-        const bounds = link.getBoundingClientRect();
-        return pointerX >= bounds.left && pointerX < bounds.right
-            && pointerY >= bounds.top && pointerY < bounds.bottom;
+    const image = dialog.querySelector('img');
+    const caption = dialog.querySelector('.figure-gallery-caption');
+    const count = dialog.querySelector('.figure-gallery-count');
+    const message = dialog.querySelector('.figure-gallery-error');
+    const media = dialog.querySelector('.figure-gallery-media');
+    const previous = dialog.querySelector('.figure-gallery-previous');
+    const next = dialog.querySelector('.figure-gallery-next');
+    let opener;
+    let items = [];
+    let index = 0;
+    let pressedBackdrop = false;
+
+    function finishImage() {
+        if (!dialog.open) return;
+
+        const loaded = image.naturalWidth > 0;
+        media.removeAttribute('aria-busy');
+        image.hidden = !loaded;
+        message.hidden = loaded;
     }
 
-    function dismissPreview() {
-        // Removing the preview can reveal the same thumbnail underneath the pointer.
-        if (activeLink && pointerIsWithin(activeLink)) suppressedLink = activeLink;
-        window.clearTimeout(showTimer);
-        hidePreview();
-    }
+    function showImage() {
+        const trigger = items[index];
+        const thumbnail = trigger.querySelector('img');
+        const label = trigger.closest('figure')?.querySelector('figcaption');
+        const description = trigger.dataset.previewCaption || label?.querySelector('strong')?.textContent
+            || label?.textContent || thumbnail.alt;
+        caption.textContent = description.replace(/\s+/g, ' ').trim();
+        count.textContent = (index + 1) + ' / ' + items.length;
+        image.alt = thumbnail.alt;
+        media.setAttribute('aria-busy', 'true');
+        image.hidden = true;
+        message.hidden = true;
 
-    function scheduleHide() {
-        window.clearTimeout(hideTimer);
-        hideTimer = window.setTimeout(() => {
-            if (!activeLink?.matches(':hover, :focus-visible') && !preview.matches(':hover')) hidePreview();
-        }, leaveDelay);
-    }
-
-    function previewPlacement(anchor, ratio, pointerY) {
-        const gap = 12;
-        const margin = 16;
-        const topEdge = Math.max(margin, Math.ceil(header.getBoundingClientRect().bottom) + gap);
-        const rightEdge = document.documentElement.clientWidth - margin;
-        const bottomEdge = document.documentElement.clientHeight - margin;
-        const captionHeight = caption.offsetHeight;
-        const edges = preview.offsetWidth - preview.clientWidth;
-        const widthForHeight = height => (height - captionHeight - edges) * ratio + edges;
-        const fit = (value, min, max) => Math.max(min, Math.min(value, max));
-        const preferredWidth = Math.floor(Math.min(800, Math.max(432, anchor.width * 1.8),
-            rightEdge - margin, widthForHeight(bottomEdge - topEdge)));
-        const minWidth = Math.ceil(anchor.width * 1.05 + edges);
-        if (preferredWidth < minWidth) return;
-
-        const rightSpace = rightEdge - anchor.right - gap;
-        const leftSpace = anchor.left - gap - margin;
-        const aboveSpace = anchor.top - gap - topEdge;
-        const belowSpace = bottomEdge - anchor.bottom - gap;
-        const rightSide = rightSpace >= leftSpace;
-        const aboveSide = aboveSpace >= belowSpace;
-        const sideWidth = Math.floor(Math.min(preferredWidth, Math.max(rightSpace, leftSpace)));
-        const verticalWidth = Math.floor(Math.min(preferredWidth, widthForHeight(Math.max(aboveSpace, belowSpace))));
-        const fitsBeside = sideWidth >= minWidth;
-        const fitsVertically = !fitsBeside && verticalWidth >= minWidth;
-        const width = fitsBeside ? sideWidth : fitsVertically ? verticalWidth : preferredWidth;
-        const height = (width - edges) / ratio + captionHeight + edges;
-        const centerX = anchor.left + anchor.width / 2;
-        const centerY = anchor.top + anchor.height / 2;
-        const previewBottom = Math.max((pointerY ?? centerY) + 32, anchor.top + Math.min(96, anchor.height * .36));
-        let x;
-        let y;
-
-        if (fitsBeside) {
-            x = rightSide ? anchor.right + gap : anchor.left - gap - width;
-            y = previewBottom - height;
-        } else if (fitsVertically) {
-            x = centerX - width / 2;
-            y = aboveSide ? anchor.top - gap - height : anchor.bottom + gap;
-        } else {
-            x = rightSide ? rightEdge - width : margin;
-            y = aboveSide ? anchor.top - gap - height : anchor.bottom + gap;
-        }
-
-        const left = Math.round(fit(x, margin, rightEdge - width));
-        const top = Math.round(fit(y, topEdge, bottomEdge - height));
-        const origin = fit(centerX - left, 0, width) + 'px ' + fit(centerY - top, 0, height) + 'px';
-        return { width, left, top, origin };
-    }
-
-    function showPreview(link, keyboard, pointerY) {
-        if (!wideScreen.matches) return;
-        const thumbnail = link.querySelector('img');
-        if (!thumbnail.naturalWidth || !thumbnail.naturalHeight) return;
-
-        const label = link.closest('figure')?.querySelector('figcaption');
-        caption.textContent = (link.dataset.previewCaption || label?.querySelector('strong')?.textContent || label?.textContent || thumbnail.alt).trim();
-        const anchor = thumbnail.getBoundingClientRect();
-        const placement = previewPlacement(anchor, thumbnail.naturalWidth / thumbnail.naturalHeight, pointerY);
-        if (!placement) {
-            hidePreview();
-            return;
-        }
-
-        if (activeLink !== link) activeLink?.removeAttribute('data-preview-active');
-        window.clearTimeout(hideTimer);
-        activeLink = link;
-        link.setAttribute('data-preview-active', '');
-        image.width = thumbnail.naturalWidth;
-        image.height = thumbnail.naturalHeight;
         const source = thumbnail.currentSrc || thumbnail.src;
         if (image.src !== source) image.src = source;
-        preview.style.width = placement.width + 'px';
-        preview.style.left = placement.left + 'px';
-        preview.style.top = placement.top + 'px';
-        preview.style.transformOrigin = placement.origin;
-        preview.classList.toggle('is-keyboard', keyboard);
-        preview.classList.add('is-visible');
+        if (image.complete) finishImage();
     }
 
+    function move(direction) {
+        if (items.length < 2) return;
+        index = (index + direction + items.length) % items.length;
+        showImage();
+    }
 
-    for (const link of document.querySelectorAll('.figure-zoom')) {
-        link.addEventListener('pointerenter', event => {
-            if (!wideScreen.matches || !precisePointer.matches || event.pointerType === 'touch') return;
-            if (link === suppressedLink) return;
+    function isBackdrop(event) {
+        if (event.target !== dialog) return false;
+        const bounds = dialog.getBoundingClientRect();
+        return event.clientX < bounds.left || event.clientX >= bounds.right
+            || event.clientY < bounds.top || event.clientY >= bounds.bottom;
+    }
 
-            window.clearTimeout(showTimer);
-            if (link === activeLink) {
-                window.clearTimeout(hideTimer);
-                return;
-            }
-            showTimer = window.setTimeout(() => showPreview(link, false, event.clientY), hoverDelay);
-        });
-        link.addEventListener('pointerleave', event => {
-            if (event.pointerType === 'touch') return;
-            window.clearTimeout(showTimer);
-            if (link === activeLink) scheduleHide();
-        });
-        link.addEventListener('focus', () => {
-            if (!link.matches(':focus-visible')) return;
-            window.clearTimeout(showTimer);
-            showPreview(link, true);
-        });
-        link.addEventListener('blur', () => {
-            if (link === activeLink) scheduleHide();
+    for (const thumbnail of thumbnails) {
+        thumbnail.addEventListener('click', () => {
+            if (dialog.open) return;
+            opener = thumbnail;
+            items = thumbnails.filter(item => !item.closest('[hidden]'));
+            index = items.indexOf(opener);
+            previous.disabled = next.disabled = items.length < 2;
+
+            dialog.showModal();
+            showImage();
         });
     }
 
-    document.addEventListener('pointermove', event => {
-        if (event.pointerType === 'touch') return;
-        pointerX = event.clientX;
-        pointerY = event.clientY;
-        if (suppressedLink && !pointerIsWithin(suppressedLink)) suppressedLink = undefined;
-    }, { passive: true });
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    dialog.querySelector('.figure-gallery-close').addEventListener('click', () => dialog.close());
+    image.addEventListener('load', finishImage);
+    image.addEventListener('error', finishImage);
 
-    preview.addEventListener('pointerenter', () => {
-        window.clearTimeout(hideTimer);
-        window.clearTimeout(showTimer);
+    dialog.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        move(event.key === 'ArrowLeft' ? -1 : 1);
     });
-    preview.addEventListener('pointerleave', scheduleHide);
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') dismissPreview();
+    dialog.addEventListener('pointerdown', event => { pressedBackdrop = isBackdrop(event); });
+    dialog.addEventListener('click', event => {
+        if (pressedBackdrop && isBackdrop(event)) dialog.close();
+        pressedBackdrop = false;
     });
-    window.addEventListener('scroll', dismissPreview, { passive: true, capture: true });
-    window.addEventListener('resize', dismissPreview, { passive: true });
+    dialog.addEventListener('close', () => {
+        if (dialog.open) return;
+        image.hidden = true;
+        image.removeAttribute('src');
+        media.removeAttribute('aria-busy');
+        pressedBackdrop = false;
+        opener?.focus({ preventScroll: true });
+        opener = undefined;
+    });
 })();

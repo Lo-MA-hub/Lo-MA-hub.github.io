@@ -17,8 +17,8 @@
     <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="floorplan.css">
+    <link rel="stylesheet" href="style.css?v=furnished">
+    <link rel="stylesheet" href="floorplan.css?v=furnished">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -27,7 +27,7 @@
         "alternateName": "Max Ma",
         "url": "https://lo-ma-hub.github.io/",
         "affiliation": { "@type": "CollegeOrUniversity", "name": "NYU Tandon School of Engineering" },
-        "email": "mailto:pm3688@nyu.edu",
+        "email": ["peijiema.max@gmail.com", "pm3688@nyu.edu"],
         "sameAs": [
             "https://github.com/Lo-MA-hub",
             "https://scholar.google.com/citations?user=Y9KipPEAAAAJ",
@@ -39,18 +39,20 @@
     <script src="publications.js" defer></script>
     <script src="image-preview.js" defer></script>
     <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-    <script type="module" src="floorplan.js"></script>
+    <script type="module" src="floorplan.js?v=furnished"></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header shell">
-        <a class="wordmark" href="./" aria-current="page">Peijie Ma</a>
-        <nav aria-label="Primary">
-            <a href="#education-title">Education</a>
-            <a href="#projects-title">Research</a>
-            <a href="#publications-title">Publications</a>
-            <a href="assets/cv.pdf?v=20261123">CV</a>
-        </nav>
+    <header class="site-header">
+        <div class="site-header-inner shell">
+            <a class="wordmark" href="./" aria-current="page">Peijie Ma</a>
+            <nav aria-label="Primary">
+                <a href="#education-title">Education</a>
+                <a href="#projects-title">Research</a>
+                <a href="#publications-title">Publications</a>
+                <a href="assets/cv.pdf?v=20261123">CV</a>
+            </nav>
+        </div>
     </header>
 
     <main class="shell" id="main">
@@ -60,16 +62,18 @@
                 <p class="affiliation">Computer Engineering + Mathematics · NYU Tandon</p>
                 <p class="intro">I build 3D models of indoor spaces and study how geometry and materials affect wireless propagation.</p>
                 <p class="research-aim">I’m interested in reconstructing editable scenes from incomplete visual and wireless measurements, then testing their predictions against independent field data.</p>
+                <p class="personal-note">Outside the lab, I enjoy rock climbing and working through math problems.</p>
+                <p class="contact-emails">
+                    <span>peijiema.max@gmail.com</span>
+                    <span>pm3688@nyu.edu</span>
+                </p>
                 <div class="link-row">
-                    <a href="mailto:pm3688@nyu.edu">Email</a>
                     <a href="https://github.com/Lo-MA-hub">GitHub</a>
                     <a href="https://scholar.google.com/citations?user=Y9KipPEAAAAJ">Google Scholar</a>
                     <a href="https://www.linkedin.com/in/peijie-ma-9a403a294/">LinkedIn</a>
                 </div>
             </div>
-            <div class="hero-mark" aria-hidden="true">
-                <img src="assets/floorplan-mark.png" alt="" width="357" height="357">
-            </div>
+            <img class="hero-portrait" src="assets/portrait.webp" alt="Portrait of Peijie Ma" width="768" height="960">
         </section>
 
         <section class="page-section profile-section" aria-labelledby="education-title">
@@ -222,7 +226,7 @@
                     </div>
                     <section class="project-section" aria-labelledby="demo-title">
                         <h4 id="demo-title">Interactive Demo</h4>
-                        <p class="demo-description">Explore a residential reference scene. Processing a new floorplan requires a local inference service.</p>
+                        <p class="demo-description">Explore a furnished reconstruction of the residential floorplan. The showcase combines reconstructed walls and openings with furniture placed at detected locations or added by hand from the drawing.</p>
                         <div class="demo-grid">
                             <figure class="demo-input">
                                 <a href="assets/floorplan-input.webp" data-image-preview>
@@ -233,8 +237,8 @@
                             <div class="demo-output">
                                 <figure>
                                     <div class="viewer-frame" id="viewer-frame">
-                                        <a id="viewer-fallback" href="assets/floorplan-reconstruction.webp" data-image-preview="Blender reconstruction">
-                                            <img loading="lazy" src="assets/floorplan-reconstruction.webp" alt="Isometric Blender reconstruction showing walls, openings, and furniture" width="1200" height="900">
+                                        <a id="viewer-fallback" href="assets/floorplan-reconstruction.webp?v=furnished" data-image-preview="Blender reconstruction">
+                                            <img loading="lazy" src="assets/floorplan-reconstruction.webp?v=furnished" alt="Furnished Blender reconstruction showing the rooms, doors, windows, and stairwell in the source floorplan" width="1500" height="1080">
                                         </a>
                                         <div id="three-viewer" class="three-viewer" aria-label="Interactive 3D floorplan reference scene" hidden></div>
                                     </div>
@@ -249,23 +253,11 @@
                                         <button type="button" data-view="preview">Exit 3D</button>
                                     </div>
                                 </div>
-                                <p id="viewer-status" class="viewer-status" role="status">Reference scene · Blender preview</p>
+                                <p id="viewer-status" class="viewer-status" role="status">Furnished showcase · Blender preview</p>
+                                <p class="media-credit">Furniture assets by <a href="https://quaternius.com/packs/ultimatehomeinterior.html">Quaternius</a> and <a href="https://kenney.nl/assets/furniture-kit">Kenney</a>.</p>
                             </div>
                         </div>
 
-                        <details class="local-upload" id="local-upload" hidden>
-                            <summary>Run inference locally</summary>
-                            <p>The local preview can connect to the CubiCasa5K inference service on this computer.</p>
-                            <form id="upload-form">
-                                <label for="floorplan-input">Choose a floorplan image</label>
-                                <input id="floorplan-input" type="file" accept="image/png,image/jpeg,image/webp" required>
-                                <div class="upload-controls">
-                                    <button type="submit" id="reconstruct-button">Generate 3D model</button>
-                                    <button type="reset" id="restore-reference">Restore reference scene</button>
-                                </div>
-                                <p id="upload-note" role="status"></p>
-                            </form>
-                        </details>
                     </section>
 
                     <div class="floorplan-details">
@@ -295,7 +287,7 @@
                 </article>
 
                 <article class="research-entry" id="horama-nyuray" aria-labelledby="horama-heading">
-                    <div class="project-grid">
+                    <div class="project-grid horama-grid">
                         <div class="project-story">
                             <h3 id="horama-heading">HoRAMA</h3>
                             <p class="project-intro">Material-aware 3D reconstruction using RGB video.</p>
@@ -318,6 +310,12 @@
                                 </video>
                                 <figcaption>HoRAMA wireless digital twin demonstration · <a href="https://yingmingjun.github.io/video/HoRAMA_1080p.mp4">Watch original</a> · <a href="https://yingmingjun.github.io/#research">NYU WIRELESS research media via Mingjun Ying</a></figcaption>
                             </figure>
+                            <figure class="horama-pipeline">
+                                <a href="https://yingmingjun.github.io/fig/web/horama_pipeline.jpg" data-image-preview>
+                                    <img src="https://yingmingjun.github.io/fig/web/horama_pipeline.jpg" width="1600" height="970" alt="HoRAMA stages from camera input to material assignment and ray tracing" loading="lazy" decoding="async">
+                                </a>
+                                <figcaption>Pipeline overview</figcaption>
+                            </figure>
                         </div>
                         <aside class="project-aside">
                             <p class="project-date">Sep 2024–present</p>
@@ -328,7 +326,7 @@
                                 </div>
                                 <div>
                                     <dt>Paper authors</dt>
-                                    <dd>Mingjun Ying, Guanyue Qian, Xinquan Wang, Peijie Ma, Dipankar Shakya, and Theodore S. Rappaport</dd>
+                                    <dd>Mingjun Ying, Guanyue Qian, Xinquan Wang, Peijie Ma, Dipankar Shakya, and <a href="https://engineering.nyu.edu/faculty/theodore-ted-s-rappaport">Theodore S. Rappaport</a></dd>
                                 </div>
                             </dl>
                             <ul class="project-links">
@@ -340,32 +338,26 @@
                     </div>
                     <div class="research-figures horama-figures">
                         <figure>
-                            <a href="https://yingmingjun.github.io/fig/web/horama_pipeline.jpg" data-image-preview>
-                                <img src="https://yingmingjun.github.io/fig/web/horama_pipeline.jpg" alt="HoRAMA stages from camera input to material assignment and ray tracing" loading="lazy" decoding="async">
-                            </a>
-                            <figcaption>Pipeline overview</figcaption>
-                        </figure>
-                        <figure>
                             <a href="https://yingmingjun.github.io/fig/web/horama_a_raw.jpg" data-image-preview>
-                                <img src="https://yingmingjun.github.io/fig/web/horama_a_raw.jpg" alt="Initial RGB-video point cloud of the factory with outliers" loading="lazy" decoding="async">
+                                <img src="https://yingmingjun.github.io/fig/web/horama_a_raw.jpg" width="1600" height="1144" alt="Initial RGB-video point cloud of the factory with outliers" loading="lazy" decoding="async">
                             </a>
                             <figcaption>Raw point cloud</figcaption>
                         </figure>
                         <figure>
                             <a href="https://yingmingjun.github.io/fig/web/horama_b_clean.jpg" data-image-preview>
-                                <img src="https://yingmingjun.github.io/fig/web/horama_b_clean.jpg" alt="Factory point cloud after geometric outlier filtering" loading="lazy" decoding="async">
+                                <img src="https://yingmingjun.github.io/fig/web/horama_b_clean.jpg" width="1600" height="1144" alt="Factory point cloud after geometric outlier filtering" loading="lazy" decoding="async">
                             </a>
                             <figcaption>Filtered point cloud</figcaption>
                         </figure>
                         <figure>
                             <a href="https://yingmingjun.github.io/fig/web/horama_c_seg.jpg" data-image-preview>
-                                <img src="https://yingmingjun.github.io/fig/web/horama_c_seg.jpg" alt="Factory scene colored by Point Transformer V3 semantic classes" loading="lazy" decoding="async">
+                                <img src="https://yingmingjun.github.io/fig/web/horama_c_seg.jpg" width="1074" height="768" alt="Factory scene colored by Point Transformer V3 semantic classes" loading="lazy" decoding="async">
                             </a>
                             <figcaption>Semantic segmentation</figcaption>
                         </figure>
                         <figure>
                             <a href="https://yingmingjun.github.io/fig/web/horama_d_model.jpg" data-image-preview>
-                                <img src="https://yingmingjun.github.io/fig/web/horama_d_model.jpg" alt="Material-labeled factory model prepared for wireless ray tracing" loading="lazy" decoding="async">
+                                <img src="https://yingmingjun.github.io/fig/web/horama_d_model.jpg" width="1600" height="1138" alt="Material-labeled factory model prepared for wireless ray tracing" loading="lazy" decoding="async">
                             </a>
                             <figcaption>Reconstruction for ray tracing</figcaption>
                         </figure>
@@ -397,21 +389,21 @@
                             <div class="research-figures nyuray-figures">
                                                     <figure>
                                                         <a href="https://yingmingjun.github.io/fig/web/nyuray_rt.jpg" data-image-preview>
-                                                            <img src="https://yingmingjun.github.io/fig/web/nyuray_rt.jpg" alt="NYURay propagation paths traced through a site model" loading="lazy" decoding="async">
+                                                            <img src="https://yingmingjun.github.io/fig/web/nyuray_rt.jpg" width="1600" height="862" alt="NYURay propagation paths traced through a site model" loading="lazy" decoding="async">
                                                         </a>
                                                         <figcaption>Simulated propagation paths</figcaption>
                                                     </figure>
                                                     <figure>
                                                         <a href="https://yingmingjun.github.io/fig/web/sparc_pdp.jpg" data-image-preview>
-                                                            <img src="https://yingmingjun.github.io/fig/web/sparc_pdp.jpg" alt="SPARC comparison of predicted and measured power delay profiles" loading="lazy" decoding="async">
+                                                            <img src="https://yingmingjun.github.io/fig/web/sparc_pdp.jpg" width="385" height="286" alt="SPARC comparison of predicted and measured power delay profiles" loading="lazy" decoding="async">
                                                         </a>
                                                         <figcaption>Calibrated power delay profile</figcaption>
                                                     </figure>
                                                     <figure>
-                                                        <a href="https://yingmingjun.github.io/fig/web/sparc_rmse.jpg" data-image-preview>
-                                                            <img src="https://yingmingjun.github.io/fig/web/sparc_rmse.jpg" alt="Plot comparing SPARC and baseline matched-path prediction errors" loading="lazy" decoding="async">
+                                                        <a href="assets/sparc-rmse.png" data-image-preview>
+                                                            <img src="assets/sparc-rmse.png" width="1652" height="1188" alt="SPARC and four baselines compared by aggregate power RMSE and cumulative distribution of per-pair RMSE" loading="lazy" decoding="async">
                                                         </a>
-                                                        <figcaption>Error across baselines</figcaption>
+                                                        <figcaption>Error across baselines · <a href="https://arxiv.org/html/2609.06077v1#S5.F2">Ying et al., SPARC Fig. 2</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
                                                     </figure>
                                                 </div>
                             <p class="media-credit">Figures · <a href="https://yingmingjun.github.io/#research">NYU WIRELESS research media via Mingjun Ying</a></p>
@@ -425,7 +417,7 @@
                                 </div>
                                 <div>
                                     <dt>Paper authors</dt>
-                                    <dd>Mingjun Ying, Dipankar Shakya, Peijie Ma, Guanyue Qian, and Theodore S. Rappaport</dd>
+                                    <dd>Mingjun Ying, Dipankar Shakya, Peijie Ma, Guanyue Qian, and <a href="https://engineering.nyu.edu/faculty/theodore-ted-s-rappaport">Theodore S. Rappaport</a></dd>
                                 </div>
                             </dl>
                             <ul class="project-links">
@@ -487,25 +479,25 @@
                     <div class="research-figures">
                                             <figure>
                                                 <a href="https://yingmingjun.github.io/fig/web/fr1_f12.jpg" data-image-preview>
-                                                    <img src="https://yingmingjun.github.io/fig/web/fr1_f12.jpg" alt="Sliding-correlator channel sounder used by the lab for the 3.7 GHz campaign" loading="lazy" decoding="async">
+                                                    <img src="https://yingmingjun.github.io/fig/web/fr1_f12.jpg" width="1280" height="720" alt="Sliding-correlator channel sounder used by the lab for the 3.7 GHz campaign" loading="lazy" decoding="async">
                                                 </a>
                                                 <figcaption>3.7 GHz channel sounder</figcaption>
                                             </figure>
                                             <figure>
                                                 <a href="https://yingmingjun.github.io/fig/web/fr1_f17.jpg" data-image-preview>
-                                                    <img src="https://yingmingjun.github.io/fig/web/fr1_f17.jpg" alt="Wireless measurement setup in an urban environment" loading="lazy" decoding="async">
+                                                    <img src="https://yingmingjun.github.io/fig/web/fr1_f17.jpg" width="1280" height="720" alt="Wireless measurement setup in an urban environment" loading="lazy" decoding="async">
                                                 </a>
                                                 <figcaption>Urban field measurements</figcaption>
                                             </figure>
                                             <figure>
                                                 <a href="https://yingmingjun.github.io/fig/web/fr1_f32.jpg" data-image-preview>
-                                                    <img src="https://yingmingjun.github.io/fig/web/fr1_f32.jpg" alt="Channel measurement equipment in the factory" loading="lazy" decoding="async">
+                                                    <img src="https://yingmingjun.github.io/fig/web/fr1_f32.jpg" width="1280" height="720" alt="Channel measurement equipment in the factory" loading="lazy" decoding="async">
                                                 </a>
                                                 <figcaption>Indoor factory campaign</figcaption>
                                             </figure>
                                             <figure>
                                                 <a href="https://yingmingjun.github.io/fig/web/fr1_f37.jpg" data-image-preview>
-                                                    <img src="https://yingmingjun.github.io/fig/web/fr1_f37.jpg" alt="Map of long-range measurement routes" loading="lazy" decoding="async">
+                                                    <img src="https://yingmingjun.github.io/fig/web/fr1_f37.jpg" width="1280" height="720" alt="Map of long-range measurement routes" loading="lazy" decoding="async">
                                                 </a>
                                                 <figcaption>Long-range urban routes</figcaption>
                                             </figure>
@@ -610,119 +602,142 @@
 
         <section class="page-section academic-section" aria-labelledby="publications-title">
             <h2 id="publications-title">Selected Publications</h2>
-            <div id="publications-container">
-                <article class="paper">
-                    <div>
-                        <h3>HoRAMA: Holistic Reconstruction with Automated Material Assignment for Ray Tracing using NYURay</h3>
-                        <p class="paper-authors">M. Ying, G. Qian, X. Wang, <strong>P. Ma</strong>, D. Shakya, T. S. Rappaport</p>
-                    </div>
-                    <p class="paper-venue">IEEE ICC · 2026</p>
-                    <div class="paper-actions">
-                        <a href="https://arxiv.org/abs/2602.12942" aria-label="Paper: HoRAMA: Holistic Reconstruction with Automated Material Assignment for Ray Tracing using NYURay">Paper</a>
-                        <button type="button" class="bib-toggle" data-key="ying2026horama" aria-expanded="false" aria-controls="bib-ying2026horama" aria-label="BibTeX: HoRAMA: Holistic Reconstruction with Automated Material Assignment for Ray Tracing using NYURay" hidden>BibTeX</button>
-                    </div>
-                    <div class="bib-panel" id="bib-ying2026horama" aria-live="polite" hidden></div>
-                </article>
-                <article class="paper">
-                    <div>
-                        <h3>Site-specific location calibration and validation of ray-tracing simulator NYURay at upper mid-band frequencies</h3>
-                        <p class="paper-authors">M. Ying, D. Shakya, <strong>P. Ma</strong>, G. Qian, T. S. Rappaport</p>
-                    </div>
-                    <p class="paper-venue">npj Wireless Technology · 2026</p>
-                    <div class="paper-actions">
-                        <a href="https://doi.org/10.1038/s44459-025-00014-x" aria-label="Paper: Site-specific location calibration and validation of ray-tracing simulator NYURay at upper mid-band frequencies">Paper</a>
-                        <button type="button" class="bib-toggle" data-key="ying2026site" aria-expanded="false" aria-controls="bib-ying2026site" aria-label="BibTeX: Site-specific location calibration and validation of ray-tracing simulator NYURay at upper mid-band frequencies" hidden>BibTeX</button>
-                    </div>
-                    <div class="bib-panel" id="bib-ying2026site" aria-live="polite" hidden></div>
-                </article>
-                <article class="paper">
-                    <div>
-                        <h3>Comprehensive FR1 (C) and FR3 lower and upper mid-band propagation and material penetration loss measurements and channel models in indoor environment for 5G and 6G</h3>
-                        <p class="paper-authors">D. Shakya, M. Ying, T. S. Rappaport, H. Poddar, <strong>P. Ma</strong>, Y. Wang, I. Al-Wazani</p>
-                    </div>
-                    <p class="paper-venue">IEEE OJ-COMS · 2024</p>
-                    <div class="paper-actions">
-                        <a href="https://doi.org/10.1109/OJCOMS.2024.3431686" aria-label="Paper: Comprehensive FR1 (C) and FR3 lower and upper mid-band propagation and material penetration loss measurements and channel models in indoor environment for 5G and 6G">Paper</a>
-                        <button type="button" class="bib-toggle" data-key="shakya2024comprehensive" aria-expanded="false" aria-controls="bib-shakya2024comprehensive" aria-label="BibTeX: Comprehensive FR1 (C) and FR3 lower and upper mid-band propagation and material penetration loss measurements and channel models in indoor environment for 5G and 6G" hidden>BibTeX</button>
-                    </div>
-                    <div class="bib-panel" id="bib-shakya2024comprehensive" aria-live="polite" hidden></div>
-                </article>
-                <details class="more-publications">
-                    <summary>More publications</summary>
-                    <article class="paper">
-                        <div>
-                            <h3>SPARC: Sparse Path-Aware Residual Calibrator for Wireless Ray Tracing at Upper Mid-Band</h3>
-                            <p class="paper-authors">M. Ying, G. Qian, X. Wang, X. Liu, I. S. Gupte, <strong>P. Ma</strong>, D. Shakya, T. S. Rappaport</p>
+            <section class="publication-group" aria-labelledby="journal-articles">
+                <h3 id="journal-articles">Journal Articles</h3>
+                <ol class="publication-list" role="list">
+                    <li class="paper">
+                        <span class="paper-number">[J1]</span>
+                        <div class="paper-citation">
+                            <p>
+                                M. Ying, D. Shakya, <strong>P. Ma</strong>, G. Qian, <a href="https://engineering.nyu.edu/faculty/theodore-ted-s-rappaport">T. S. Rappaport</a>, “Site-specific location calibration and validation of ray-tracing simulator NYURay at upper mid-band frequencies,”
+                                <cite>npj Wireless Technology</cite>, vol. 2, art. no. 8, 2026.
+                                <span class="paper-actions">
+                                    <a href="https://doi.org/10.1038/s44459-025-00014-x" aria-label="Paper: Site-specific location calibration and validation of ray-tracing simulator NYURay at upper mid-band frequencies">Paper</a>
+                                    <button type="button" class="bib-toggle" data-key="ying2026site" aria-expanded="false" aria-controls="bib-ying2026site" aria-label="BibTeX: Site-specific location calibration and validation of ray-tracing simulator NYURay at upper mid-band frequencies" hidden>BibTeX</button>
+                                </span>
+                            </p>
+                            <div class="bib-panel" id="bib-ying2026site" aria-live="polite" hidden></div>
                         </div>
-                        <p class="paper-venue">arXiv preprint · 2026</p>
-                        <div class="paper-actions">
-                            <a href="https://arxiv.org/abs/2609.06077" aria-label="Paper: SPARC: Sparse Path-Aware Residual Calibrator for Wireless Ray Tracing at Upper Mid-Band">Paper</a>
-                            <button type="button" class="bib-toggle" data-key="ying2026sparc" aria-expanded="false" aria-controls="bib-ying2026sparc" aria-label="BibTeX: SPARC: Sparse Path-Aware Residual Calibrator for Wireless Ray Tracing at Upper Mid-Band" hidden>BibTeX</button>
+                    </li>
+                    <li class="paper">
+                        <span class="paper-number">[J2]</span>
+                        <div class="paper-citation">
+                            <p>
+                                D. Shakya, M. Ying, <a href="https://engineering.nyu.edu/faculty/theodore-ted-s-rappaport">T. S. Rappaport</a>, H. Poddar, <strong>P. Ma</strong>, Y. Wang, I. Al-Wazani, “Comprehensive FR1 (C) and FR3 lower and upper mid-band propagation and material penetration loss measurements and channel models in indoor environment for 5G and 6G,”
+                                <cite>IEEE Open Journal of the Communications Society</cite>, vol. 5, pp. 5192–5218, 2024.
+                                <span class="paper-actions">
+                                    <a href="https://doi.org/10.1109/OJCOMS.2024.3431686" aria-label="Paper: Comprehensive FR1 (C) and FR3 lower and upper mid-band propagation and material penetration loss measurements and channel models in indoor environment for 5G and 6G">Paper</a>
+                                    <button type="button" class="bib-toggle" data-key="shakya2024comprehensive" aria-expanded="false" aria-controls="bib-shakya2024comprehensive" aria-label="BibTeX: Comprehensive FR1 (C) and FR3 lower and upper mid-band propagation and material penetration loss measurements and channel models in indoor environment for 5G and 6G" hidden>BibTeX</button>
+                                </span>
+                            </p>
+                            <div class="bib-panel" id="bib-shakya2024comprehensive" aria-live="polite" hidden></div>
                         </div>
-                        <div class="bib-panel" id="bib-ying2026sparc" aria-live="polite" hidden></div>
-                    </article>
-                    <article class="paper">
-                        <div>
-                            <h3>Multi-Stage Location Optimization Through Power Delay Profile Alignment Using Site-Specific Wireless Ray Tracing</h3>
-                            <p class="paper-authors">M. Ying, <strong>P. Ma</strong>, D. Shakya, T. S. Rappaport</p>
+                    </li>
+                </ol>
+            </section>
+            <section class="publication-group" aria-labelledby="conference-papers">
+                <h3 id="conference-papers">Conference Papers</h3>
+                <ol class="publication-list" role="list">
+                    <li class="paper">
+                        <span class="paper-number">[C1]</span>
+                        <div class="paper-citation">
+                            <p>
+                                M. Ying, G. Qian, X. Wang, X. Liu, I. S. Gupte, <strong>P. Ma</strong>, D. Shakya, <a href="https://engineering.nyu.edu/faculty/theodore-ted-s-rappaport">T. S. Rappaport</a>, “SPARC: Sparse Path-Aware Residual Calibrator for Wireless Ray Tracing at Upper Mid-Band,”
+                                <cite>IEEE Global Communications Conference (GLOBECOM)</cite>, Dec. 2026 (to appear).
+                                <span class="paper-actions">
+                                    <a href="https://arxiv.org/abs/2609.06077" aria-label="Paper: SPARC: Sparse Path-Aware Residual Calibrator for Wireless Ray Tracing at Upper Mid-Band">Paper</a>
+                                    <button type="button" class="bib-toggle" data-key="ying2026sparc" aria-expanded="false" aria-controls="bib-ying2026sparc" aria-label="BibTeX: SPARC: Sparse Path-Aware Residual Calibrator for Wireless Ray Tracing at Upper Mid-Band" hidden>BibTeX</button>
+                                </span>
+                            </p>
+                            <div class="bib-panel" id="bib-ying2026sparc" aria-live="polite" hidden></div>
                         </div>
-                        <p class="paper-venue">IEEE GLOBECOM · 2025</p>
-                        <div class="paper-actions">
-                            <a href="https://arxiv.org/abs/2509.11923" aria-label="Paper: Multi-Stage Location Optimization Through Power Delay Profile Alignment Using Site-Specific Wireless Ray Tracing">Paper</a>
-                            <button type="button" class="bib-toggle" data-key="ying2025multi" aria-expanded="false" aria-controls="bib-ying2025multi" aria-label="BibTeX: Multi-Stage Location Optimization Through Power Delay Profile Alignment Using Site-Specific Wireless Ray Tracing" hidden>BibTeX</button>
+                    </li>
+                    <li class="paper">
+                        <span class="paper-number">[C2]</span>
+                        <div class="paper-citation">
+                            <p>
+                                M. Ying, G. Qian, X. Wang, <strong>P. Ma</strong>, D. Shakya, <a href="https://engineering.nyu.edu/faculty/theodore-ted-s-rappaport">T. S. Rappaport</a>, “HoRAMA: Holistic Reconstruction with Automated Material Assignment for Ray Tracing using NYURay,”
+                                <cite>IEEE International Conference on Communications (ICC)</cite>, 2026.
+                                <span class="paper-actions">
+                                    <a href="https://arxiv.org/abs/2602.12942" aria-label="Paper: HoRAMA: Holistic Reconstruction with Automated Material Assignment for Ray Tracing using NYURay">Paper</a>
+                                    <button type="button" class="bib-toggle" data-key="ying2026horama" aria-expanded="false" aria-controls="bib-ying2026horama" aria-label="BibTeX: HoRAMA: Holistic Reconstruction with Automated Material Assignment for Ray Tracing using NYURay" hidden>BibTeX</button>
+                                </span>
+                            </p>
+                            <div class="bib-panel" id="bib-ying2026horama" aria-live="polite" hidden></div>
                         </div>
-                        <div class="bib-panel" id="bib-ying2025multi" aria-live="polite" hidden></div>
-                    </article>
-                    <article class="paper">
-                        <div>
-                            <h3>Urban outdoor propagation measurements and channel models at 6.75 GHz FR1 (C) and 16.95 GHz FR3 upper mid-band spectrum for 5G and 6G</h3>
-                            <p class="paper-authors">D. Shakya, M. Ying, T. S. Rappaport, <strong>P. Ma</strong>, I. Al-Wazani, Y. Wu, Y. Wang, D. Calin, H. Poddar, A. Bazzi, et al.</p>
+                    </li>
+                    <li class="paper">
+                        <span class="paper-number">[C3]</span>
+                        <div class="paper-citation">
+                            <p>
+                                M. Ying, <strong>P. Ma</strong>, D. Shakya, <a href="https://engineering.nyu.edu/faculty/theodore-ted-s-rappaport">T. S. Rappaport</a>, “Multi-Stage Location Optimization Through Power Delay Profile Alignment Using Site-Specific Wireless Ray Tracing,”
+                                <cite>IEEE Global Communications Conference (GLOBECOM)</cite>, pp. 5169–5174, 2025.
+                                <span class="paper-actions">
+                                    <a href="https://arxiv.org/abs/2509.11923" aria-label="Paper: Multi-Stage Location Optimization Through Power Delay Profile Alignment Using Site-Specific Wireless Ray Tracing">Paper</a>
+                                    <button type="button" class="bib-toggle" data-key="ying2025multi" aria-expanded="false" aria-controls="bib-ying2025multi" aria-label="BibTeX: Multi-Stage Location Optimization Through Power Delay Profile Alignment Using Site-Specific Wireless Ray Tracing" hidden>BibTeX</button>
+                                </span>
+                            </p>
+                            <div class="bib-panel" id="bib-ying2025multi" aria-live="polite" hidden></div>
                         </div>
-                        <p class="paper-venue">IEEE ICC · 2025</p>
-                        <div class="paper-actions">
-                            <a href="https://arxiv.org/abs/2410.17539" aria-label="Paper: Urban outdoor propagation measurements and channel models at 6.75 GHz FR1 (C) and 16.95 GHz FR3 upper mid-band spectrum for 5G and 6G">Paper</a>
-                            <button type="button" class="bib-toggle" data-key="shakya2025urban" aria-expanded="false" aria-controls="bib-shakya2025urban" aria-label="BibTeX: Urban outdoor propagation measurements and channel models at 6.75 GHz FR1 (C) and 16.95 GHz FR3 upper mid-band spectrum for 5G and 6G" hidden>BibTeX</button>
+                    </li>
+                    <li class="paper">
+                        <span class="paper-number">[C4]</span>
+                        <div class="paper-citation">
+                            <p>
+                                D. Shakya, M. Ying, <a href="https://engineering.nyu.edu/faculty/theodore-ted-s-rappaport">T. S. Rappaport</a>, <strong>P. Ma</strong>, I. Al-Wazani, Y. Wu, Y. Wang, D. Calin, H. Poddar, A. Bazzi, et al., “Urban outdoor propagation measurements and channel models at 6.75 GHz FR1 (C) and 16.95 GHz FR3 upper mid-band spectrum for 5G and 6G,”
+                                <cite>IEEE International Conference on Communications (ICC)</cite>, pp. 3291–3296, 2025.
+                                <span class="paper-actions">
+                                    <a href="https://arxiv.org/abs/2410.17539" aria-label="Paper: Urban outdoor propagation measurements and channel models at 6.75 GHz FR1 (C) and 16.95 GHz FR3 upper mid-band spectrum for 5G and 6G">Paper</a>
+                                    <button type="button" class="bib-toggle" data-key="shakya2025urban" aria-expanded="false" aria-controls="bib-shakya2025urban" aria-label="BibTeX: Urban outdoor propagation measurements and channel models at 6.75 GHz FR1 (C) and 16.95 GHz FR3 upper mid-band spectrum for 5G and 6G" hidden>BibTeX</button>
+                                </span>
+                            </p>
+                            <div class="bib-panel" id="bib-shakya2025urban" aria-live="polite" hidden></div>
                         </div>
-                        <div class="bib-panel" id="bib-shakya2025urban" aria-live="polite" hidden></div>
-                    </article>
-                    <article class="paper">
-                        <div>
-                            <h3>Upper mid-band channel measurements and characterization at 6.75 GHz FR1 (C) and 16.95 GHz FR3 in an indoor factory scenario</h3>
-                            <p class="paper-authors">M. Ying, D. Shakya, T. S. Rappaport, <strong>P. Ma</strong>, Y. Wang, I. Al-Wazani, Y. Wu, H. Poddar</p>
+                    </li>
+                    <li class="paper">
+                        <span class="paper-number">[C5]</span>
+                        <div class="paper-citation">
+                            <p>
+                                M. Ying, D. Shakya, <a href="https://engineering.nyu.edu/faculty/theodore-ted-s-rappaport">T. S. Rappaport</a>, <strong>P. Ma</strong>, Y. Wang, I. Al-Wazani, Y. Wu, H. Poddar, “Upper mid-band channel measurements and characterization at 6.75 GHz FR1 (C) and 16.95 GHz FR3 in an indoor factory scenario,”
+                                <cite>IEEE International Conference on Communications (ICC)</cite>, pp. 3303–3308, 2025.
+                                <span class="paper-actions">
+                                    <a href="https://arxiv.org/abs/2411.03565" aria-label="Paper: Upper mid-band channel measurements and characterization at 6.75 GHz FR1 (C) and 16.95 GHz FR3 in an indoor factory scenario">Paper</a>
+                                    <button type="button" class="bib-toggle" data-key="ying2025upper" aria-expanded="false" aria-controls="bib-ying2025upper" aria-label="BibTeX: Upper mid-band channel measurements and characterization at 6.75 GHz FR1 (C) and 16.95 GHz FR3 in an indoor factory scenario" hidden>BibTeX</button>
+                                </span>
+                            </p>
+                            <div class="bib-panel" id="bib-ying2025upper" aria-live="polite" hidden></div>
                         </div>
-                        <p class="paper-venue">IEEE ICC · 2025</p>
-                        <div class="paper-actions">
-                            <a href="https://arxiv.org/abs/2411.03565" aria-label="Paper: Upper mid-band channel measurements and characterization at 6.75 GHz FR1 (C) and 16.95 GHz FR3 in an indoor factory scenario">Paper</a>
-                            <button type="button" class="bib-toggle" data-key="ying2025upper" aria-expanded="false" aria-controls="bib-ying2025upper" aria-label="BibTeX: Upper mid-band channel measurements and characterization at 6.75 GHz FR1 (C) and 16.95 GHz FR3 in an indoor factory scenario" hidden>BibTeX</button>
+                    </li>
+                    <li class="paper">
+                        <span class="paper-number">[C6]</span>
+                        <div class="paper-citation">
+                            <p>
+                                D. Shakya, M. Ying, <a href="https://engineering.nyu.edu/faculty/theodore-ted-s-rappaport">T. S. Rappaport</a>, H. Poddar, <strong>P. Ma</strong>, Y. Wang, I. Al-Wazani, “Propagation measurements and channel models in Indoor Environment at 6.75 GHz FR1 (C) and 16.95 GHz FR3 Upper-mid band Spectrum for 5G and 6G,”
+                                <cite>IEEE Global Communications Conference (GLOBECOM)</cite>, pp. 998–1003, 2024.
+                                <span class="paper-actions">
+                                    <a href="https://arxiv.org/abs/2405.01358" aria-label="Paper: Propagation measurements and channel models in Indoor Environment at 6.75 GHz FR1 (C) and 16.95 GHz FR3 Upper-mid band Spectrum for 5G and 6G">Paper</a>
+                                    <button type="button" class="bib-toggle" data-key="shakya2024propagation" aria-expanded="false" aria-controls="bib-shakya2024propagation" aria-label="BibTeX: Propagation measurements and channel models in Indoor Environment at 6.75 GHz FR1 (C) and 16.95 GHz FR3 Upper-mid band Spectrum for 5G and 6G" hidden>BibTeX</button>
+                                </span>
+                            </p>
+                            <div class="bib-panel" id="bib-shakya2024propagation" aria-live="polite" hidden></div>
                         </div>
-                        <div class="bib-panel" id="bib-ying2025upper" aria-live="polite" hidden></div>
-                    </article>
-                    <article class="paper">
-                        <div>
-                            <h3>Propagation measurements and channel models in Indoor Environment at 6.75 GHz FR1 (C) and 16.95 GHz FR3 Upper-mid band Spectrum for 5G and 6G</h3>
-                            <p class="paper-authors">D. Shakya, M. Ying, T. S. Rappaport, H. Poddar, <strong>P. Ma</strong>, Y. Wang, I. Al-Wazani</p>
+                    </li>
+                    <li class="paper">
+                        <span class="paper-number">[C7]</span>
+                        <div class="paper-citation">
+                            <p>
+                                D. Shakya, M. Ying, <a href="https://engineering.nyu.edu/faculty/theodore-ted-s-rappaport">T. S. Rappaport</a>, H. Poddar, <strong>P. Ma</strong>, Y. Wang, I. Al-Wazani, “Wideband penetration loss through building materials and partitions at 6.75 GHz in FR1 (C) and 16.95 GHz in the FR3 upper mid-band spectrum,”
+                                <cite>IEEE Global Communications Conference (GLOBECOM)</cite>, pp. 1665–1670, 2024.
+                                <span class="paper-actions">
+                                    <a href="https://arxiv.org/abs/2405.01362" aria-label="Paper: Wideband penetration loss through building materials and partitions at 6.75 GHz in FR1 (C) and 16.95 GHz in the FR3 upper mid-band spectrum">Paper</a>
+                                    <button type="button" class="bib-toggle" data-key="shakya2024wideband" aria-expanded="false" aria-controls="bib-shakya2024wideband" aria-label="BibTeX: Wideband penetration loss through building materials and partitions at 6.75 GHz in FR1 (C) and 16.95 GHz in the FR3 upper mid-band spectrum" hidden>BibTeX</button>
+                                </span>
+                            </p>
+                            <div class="bib-panel" id="bib-shakya2024wideband" aria-live="polite" hidden></div>
                         </div>
-                        <p class="paper-venue">IEEE GLOBECOM · 2024</p>
-                        <div class="paper-actions">
-                            <a href="https://arxiv.org/abs/2405.01358" aria-label="Paper: Propagation measurements and channel models in Indoor Environment at 6.75 GHz FR1 (C) and 16.95 GHz FR3 Upper-mid band Spectrum for 5G and 6G">Paper</a>
-                            <button type="button" class="bib-toggle" data-key="shakya2024propagation" aria-expanded="false" aria-controls="bib-shakya2024propagation" aria-label="BibTeX: Propagation measurements and channel models in Indoor Environment at 6.75 GHz FR1 (C) and 16.95 GHz FR3 Upper-mid band Spectrum for 5G and 6G" hidden>BibTeX</button>
-                        </div>
-                        <div class="bib-panel" id="bib-shakya2024propagation" aria-live="polite" hidden></div>
-                    </article>
-                    <article class="paper">
-                        <div>
-                            <h3>Wideband penetration loss through building materials and partitions at 6.75 GHz in FR1 (C) and 16.95 GHz in the FR3 upper mid-band spectrum</h3>
-                            <p class="paper-authors">D. Shakya, M. Ying, T. S. Rappaport, H. Poddar, <strong>P. Ma</strong>, Y. Wang, I. Al-Wazani</p>
-                        </div>
-                        <p class="paper-venue">IEEE GLOBECOM · 2024</p>
-                        <div class="paper-actions">
-                            <a href="https://arxiv.org/abs/2405.01362" aria-label="Paper: Wideband penetration loss through building materials and partitions at 6.75 GHz in FR1 (C) and 16.95 GHz in the FR3 upper mid-band spectrum">Paper</a>
-                            <button type="button" class="bib-toggle" data-key="shakya2024wideband" aria-expanded="false" aria-controls="bib-shakya2024wideband" aria-label="BibTeX: Wideband penetration loss through building materials and partitions at 6.75 GHz in FR1 (C) and 16.95 GHz in the FR3 upper mid-band spectrum" hidden>BibTeX</button>
-                        </div>
-                        <div class="bib-panel" id="bib-shakya2024wideband" aria-live="polite" hidden></div>
-                    </article>
-                </details>
-            </div>
+                    </li>
+                </ol>
+            </section>
             <a class="text-link" href="publications.bib" download>Download all BibTeX</a>
         </section>
 
@@ -730,11 +745,11 @@
             <h2 id="industry-title">Industry Experience</h2>
             <dl class="academic-rows">
                 <div>
-                    <dt>Test Engineer, Mini-Circuits<span class="role-dates">May–Sep 2025</span></dt>
+                    <dt>Test Engineer, <a href="https://www.minicircuits.com/">Mini-Circuits</a><span class="role-dates">May–Sep 2025</span></dt>
                     <dd>Characterized microwave components through S-parameter, noise figure, compression, and stability measurements. Supported final design verification and specification development for more than 20 commercial products.</dd>
                 </div>
                 <div>
-                    <dt>Algorithm Engineer, Matrixtime Robotics<span class="role-dates">Dec 2023–Feb 2024</span></dt>
+                    <dt>Algorithm Engineer, <a href="https://www.matrixtime.com/">Matrixtime Robotics</a><span class="role-dates">Dec 2023–Feb 2024</span></dt>
                     <dd>Standardized routines for semiconductor defect inspection, reaching 92% inspection accuracy. Optimized data acquisition and reduced processing time by 42%.</dd>
                 </div>
                 <div>
@@ -774,9 +789,12 @@
 
     <footer class="site-footer shell">
         <a class="wordmark" href="./">Peijie Ma</a>
+        <p class="contact-emails">
+            <span>peijiema.max@gmail.com</span>
+            <span>pm3688@nyu.edu</span>
+        </p>
         <div class="link-row">
             <a href="assets/cv.pdf?v=20261123">CV</a>
-            <a href="mailto:pm3688@nyu.edu">Email</a>
             <a href="https://github.com/Lo-MA-hub">GitHub</a>
         </div>
     </footer>
